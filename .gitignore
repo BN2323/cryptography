@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+node_modules/
+.npm-cache/
+dist/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+~$*.pptx
