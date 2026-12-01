@@ -1,0 +1,51 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useWorkspace } from "@/components/workspace/provider";
+import { decryptMessage, encryptMessage, type Packet } from "@/lib/encryption/message";
+import type { Exchange } from "@/lib/security/exchange";
+
+const hex = (bytes: Uint8Array) => Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+
+export default function MessagingPage() {
+  const { run } = useWorkspace();
+  const exchange = run?.exchange;
+  return <><div className="page-heading"><h1>Secure Messaging</h1><p>Send a message with the agreed key material and inspect the packet Bob receives.</p></div>
+    {exchange?.status === "ready" ? <MessageLab exchange={exchange} /> : <div className="card empty"><p>{exchange ? "This exchange did not produce key material." : "Complete a successful BB84 exchange to unlock messaging."}</p><Link className="button primary" href={exchange ? "/security/" : "/simulation/"}>{exchange ? "Review security" : "Open BB84 Simulation"}</Link></div>}
+  </>;
+}
+
+function MessageLab({ exchange }: { exchange: Extract<Exchange, { status: "ready" }> }) {
+  const [text, setText] = useState("Meet me at the quantum lab.");
+  const [packet, setPacket] = useState<Packet | null>(null);
+  const [outcome, setOutcome] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function send(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setOutcome(null);
+    setPacket(null);
+    try { setPacket(await encryptMessage(exchange.alice, text)); }
+    catch { setOutcome({ ok: false, text: "Encryption failed. Use localhost or HTTPS for Web Crypto." }); }
+    finally { setBusy(false); }
+  }
+  async function open(tamper: boolean) {
+    if (!packet) return;
+    setBusy(true);
+    const ciphertext = packet.ciphertext.slice();
+    if (tamper) ciphertext[0] ^= 1;
+    try { setOutcome({ ok: true, text: await decryptMessage(exchange.bob, { ...packet, ciphertext }) }); }
+    catch { setOutcome({ ok: false, text: "Bob rejected the packet. Authentication failed." }); }
+    finally { setBusy(false); }
+  }
+  return <><div className="two-column">
+    <form className="card" onSubmit={send}><h2>Alice · Sender</h2><p>HKDF-SHA-256 derives an AES-256-GCM key from Alice’s BB84 output.</p><label className="field">Message<textarea rows={4} maxLength={300} required value={text} onChange={event => setText(event.target.value)} /></label><button className="button primary" disabled={busy}>Encrypt and send</button></form>
+    <section className="card"><h2>Bob · Receiver</h2><p>Bob derives his own key and authenticates the packet before displaying the plaintext.</p><div className="actions"><button className="button primary" disabled={!packet || busy} onClick={() => open(false)}>Open packet</button><button className="quiet" disabled={!packet || busy} onClick={() => open(true)}>Try a tampered packet</button></div>
+    {outcome && <div role="status" className={outcome.ok ? "notice" : "notice error"}>{outcome.ok && <strong>Authenticated message</strong>}<p>{outcome.text}</p></div>}</section>
+  </div>
+  {packet && <section className="card"><h2>Classical channel packet</h2><dl className="packet">{[
+    ["Ciphertext", packet.ciphertext.slice(0, -16)], ["Authentication tag", packet.ciphertext.slice(-16)],
+    ["Nonce", packet.iv], ["HKDF salt", packet.salt],
+  ].map(([label, bytes]) => <div key={String(label)}><dt>{String(label)}</dt><dd><code>{hex(bytes as Uint8Array)}</code></dd></div>)}</dl></section>}</>;
+}
