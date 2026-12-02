@@ -12,6 +12,7 @@ export default function MessagingPage() {
   const { run } = useWorkspace();
   const exchange = run?.exchange;
   return <><div className="page-heading"><h1>Secure Messaging</h1><p>Send a message with the agreed key material and inspect the packet Bob receives.</p></div>
+    {run?.scenario && exchange?.status === "ready" && <p className="scope-note run-context">This guided run uses repeatable key material. Enter a sample message for the demonstration.</p>}
     {exchange?.status === "ready" ? <MessageLab exchange={exchange} /> : <div className="card empty"><p>{exchange ? "This exchange did not produce key material." : "Complete a successful BB84 exchange to unlock messaging."}</p><Link className="button primary" href={exchange ? "/security/" : "/simulation/"}>{exchange ? "Review security" : "Open BB84 Simulation"}</Link></div>}
   </>;
 }

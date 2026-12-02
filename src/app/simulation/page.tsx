@@ -4,19 +4,23 @@ import Link from "next/link";
 import { useState } from "react";
 import { useWorkspace } from "@/components/workspace/provider";
 import { Switch } from "@/components/ui/switch";
+import { SignalCircuit } from "@/components/workspace/signal-circuit";
 
 const pct = (n: number | null) => n === null ? "—" : `${(100 * n).toFixed(1)}%`;
 
 export default function SimulationPage() {
   const { settings, setSettings, run, start } = useWorkspace();
-  const [position, setPosition] = useState(0);
+  const [position, setPosition] = useState<number | null>(null);
   const [tablePage, setTablePage] = useState(0);
   const simulation = run?.simulation;
-  const row = simulation?.rows[position] ?? simulation?.rows[0];
+  const example = run?.scenario === "ideal"
+    ? simulation?.rows.find(signal => signal.aliceBit === 1 && signal.aliceBasis === "X" && signal.bobBasis === "X")
+    : undefined;
+  const row = (position === null ? example : simulation?.rows[position]) ?? simulation?.rows[0];
   const visibleRows = simulation?.rows.slice(tablePage * 16, tablePage * 16 + 16);
   return <>
     <div className="page-heading"><h1>BB84 Simulation</h1><p>Configure the quantum channel and inspect the exchange one signal at a time.</p></div>
-    <form className="card setup" onSubmit={event => { event.preventDefault(); start(); setPosition(0); setTablePage(0); }}>
+    <form className="card setup" onSubmit={event => { event.preventDefault(); start(); setPosition(null); setTablePage(0); }}>
       <label className="field">Transmitted qubits<input type="number" min={4} max={2048} step={1} required value={settings.count || ""} onChange={event => setSettings({ ...settings, count: Number(event.target.value) })} /></label>
       <div className="check"><Switch id="eve" checked={settings.intercept} onCheckedChange={intercept => setSettings({ ...settings, intercept })} /><label htmlFor="eve">Eve intercepts every qubit</label></div>
       <div className="check"><Switch id="noise" checked={settings.noise} onCheckedChange={noise => setSettings({ ...settings, noise })} /><label htmlFor="noise">5% channel noise</label></div>
@@ -25,12 +29,13 @@ export default function SimulationPage() {
     {simulation && row ? <>
       <p className="run-context" role="status">Latest exchange · {simulation.settings.intercept ? "Full interception" : "No Eve"} · {simulation.settings.noise ? "5% noise" : "Noise off"}</p>
       <dl className="stats"><div><dt>Transmitted</dt><dd>{simulation.rows.length}</dd></div><div><dt>Sifted bits</dt><dd>{simulation.sifted.length}</dd></div><div><dt>Full simulated QBER</dt><dd>{pct(simulation.qber)}</dd></div></dl>
-      <section className="card"><div className="card-heading"><h2>Signal inspector</h2><label className="actions">Position<select value={row.position} onChange={event => setPosition(Number(event.target.value) - 1)}>{simulation.rows.map(item => <option key={item.position}>{item.position}</option>)}</select></label></div>
+      <section className="card"><div className="card-heading"><h2>Signal inspector</h2><label className="actions">Position<select className="lab-select signal-select" value={row.position} onChange={event => setPosition(Number(event.target.value) - 1)}>{simulation.rows.map(item => <option key={item.position}>{item.position}</option>)}</select></label></div>
         <div className="trace">
           <div><h3>Alice</h3><p>Bit {row.aliceBit} · {row.aliceBasis} basis</p><code>({row.state.map(([r]) => r.toFixed(3)).join(", ")})</code></div>
           <div><h3>Channel</h3><p>{row.eve ? `Eve measured ${row.eve.bit} in ${row.eve.basis} and resent it.` : "No interception."}</p>{row.noise && <p>Pauli Y error applied.</p>}</div>
           <div><h3>Bob</h3><p>Measured {row.bobBit} in {row.bobBasis}</p><p>P(1) = {pct(row.probability)}</p></div>
         </div>
+        <SignalCircuit row={row} />
       </section>
       <section className="card table-card"><div className="card-heading"><h2>Basis sifting</h2><Link className="button primary" href="/security/">Review security</Link></div>
         <div className="table-scroll"><table><thead><tr><th>Position</th><th>Alice basis / bit</th><th>Bob basis / bit</th><th>Decision</th></tr></thead>

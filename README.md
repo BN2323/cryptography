@@ -41,7 +41,7 @@ src/
     encryption/              Web Crypto HKDF and AES-GCM packet handling
 ```
 
-The App Router provides five routes. A React provider carries one exchange across routes and clears it on reset or reload. Domain modules accept inputs and return typed results without depending on React. Tailwind and shared CSS define the visual system, Radix supplies accessible switches, and Framer Motion supports reduced-motion preferences in the channel illustration.
+The App Router provides five routes. A React provider carries one exchange across routes and clears it on reset or reload. Domain modules accept inputs and return typed results without depending on React. Tailwind and shared CSS define the visual system, and Radix supplies accessible switches.
 
 ```mermaid
 flowchart LR
@@ -56,9 +56,22 @@ flowchart LR
 
 ## Live presentation
 
+Start on the dashboard under **BB84 scenarios**. Its three scenarios use fixed seeds and run the same simulation code as the interactive controls. Use sample text because demo keys are repeatable. The simulator’s **Run exchange** button uses fresh browser randomness.
+
+| Time | Action | Narration |
+| --- | --- | --- |
+| 0:00–0:20 | Show the dashboard; open **Ideal exchange**. | Alice and Bob use BB84 to agree on key bits. The message comes after the exchange. |
+| 0:20–0:55 | Show the preselected circuit and scroll to basis sifting. | This wire is one signal out of 1,024. Alice prepares the X-basis state. Bob’s Hadamard rotates it back so he can read the bit. |
+| 0:55–1:15 | Click **Review the key** and show the bit counts. | Alice and Bob reveal a sample, discard it, reconcile what remains, and compress the result. |
+| 1:15–1:55 | Click **Send a message**, then **Encrypt and send**, **Open packet**, and **Try a tampered packet**. | The browser really encrypts and decrypts the message. Changing one ciphertext bit causes authentication to fail. |
+| 1:55–2:35 | Click **Choose another run**, choose **Noise and correction**, and open a Cascade trace. | Different parities direct Bob to the half containing an odd number of disagreements, until one bit remains. |
+| 2:35–3:00 | Choose **Eve intercepts** and show the QBER and blocked result. | Eve’s measurement can disturb the quantum exchange. This sample exceeds the cutoff, so Alice sends nothing. |
+
+### Extra lab walkthrough
+
 1. In **Quantum Lab**, prepare |0⟩, apply Hadamard, then measure in Z. Show the 50/50 distribution and the resulting collapse.
-2. In **BB84 Simulation**, leave Eve and noise off and run 1,024 qubits. Inspect Bob's measurement basis and the sifting decision.
-3. In **Security Analysis**, inspect the 64 revealed positions and follow the four Cascade passes and the 256-bit Toeplitz output. Revealed bits are excluded from reconciliation and hashing.
+2. In **BB84 Simulation**, leave Eve and noise off and run 1,024 qubits. Change the position in **Signal inspector** to see the gate circuit for that signal, Bob's measurement basis, and the sifting decision. With Eve enabled, the circuit shows her measurement ending the original wire and a fresh wire for the replacement qubit.
+3. In **Security Analysis**, follow the counts from transmitted qubits to final key material. Inspect the 64 revealed positions, the four Cascade passes, and the 256-bit Toeplitz output. With noise enabled, open a correction trace to see the mismatched parities, the chosen halves, and the bit Bob flips. Revealed bits are excluded from reconciliation and hashing.
 4. In **Secure Messaging**, encrypt a message, open the packet, and try a tampered packet. The classical packet contains a public HKDF salt, a GCM nonce, ciphertext, and an authentication tag.
 5. Rerun with Eve on and noise off. Compare full simulated QBER with the public estimate. A full intercept-resend attack gives about 25% sifted QBER. With Eve off, the 5% noise option and 2,048 qubits can demonstrate actual corrections when the public sample passes.
 

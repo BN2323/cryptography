@@ -1,5 +1,15 @@
 import type { Bit } from "../quantum/qubit";
 
+type ParityCheck = { length: number; alice: number; bob: number };
+type Correction = {
+  pass: number;
+  block: ParityCheck;
+  splits: { left: ParityCheck; follow: "Left" | "Right" }[];
+  index: number;
+  before: Bit;
+  after: Bit;
+};
+
 export function shuffle<T>(values: T[], random: () => number) {
   for (let i = values.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -15,10 +25,17 @@ export function reconcile(alice: Bit[], received: Bit[], qber: number, random: (
   let size = Math.max(2, Math.floor(0.73 / Math.max(qber, 1 / alice.length)));
   let checks = 0;
   let corrected = 0;
+  const examples: Correction[] = [];
 
-  function differs(indices: number[]) {
+  function compare(indices: number[]): ParityCheck {
     checks++;
-    return indices.reduce((parity, index) => parity ^ alice[index] ^ bob[index], 0);
+    let aliceParity = 0;
+    let bobParity = 0;
+    for (const index of indices) {
+      aliceParity ^= alice[index];
+      bobParity ^= bob[index];
+    }
+    return { length: indices.length, alice: aliceParity, bob: bobParity };
   }
 
   const rounds = Array.from({ length: 4 }, (_, pass) => {
@@ -36,14 +53,24 @@ export function reconcile(alice: Bit[], received: Bit[], qber: number, random: (
       const id = Math.min(...pending);
       pending.delete(id);
       let suspect = blocks[id];
-      if (!differs(suspect)) continue;
+      const block = compare(suspect);
+      if (block.alice === block.bob) continue;
+      const firstCorrection = corrected === before.corrected;
+      const splits: Correction["splits"] = [];
       while (suspect.length > 1) {
         const middle = Math.floor(suspect.length / 2);
         const left = suspect.slice(0, middle);
-        suspect = differs(left) ? left : suspect.slice(middle);
+        const check = compare(left);
+        const followLeft = check.alice !== check.bob;
+        if (firstCorrection) splits.push({ left: check, follow: followLeft ? "Left" : "Right" });
+        suspect = followLeft ? left : suspect.slice(middle);
       }
       const [index] = suspect;
-      bob[index] = bob[index] ? 0 : 1;
+      const original = bob[index];
+      bob[index] = original ? 0 : 1;
+      if (firstCorrection) {
+        examples.push({ pass: pass + 1, block, splits, index, before: original, after: bob[index] });
+      }
       corrected++;
       for (const affected of membership[index]) {
         if (affected !== id) pending.add(affected);
@@ -53,5 +80,5 @@ export function reconcile(alice: Bit[], received: Bit[], qber: number, random: (
     size *= 2;
     return summary;
   });
-  return { bob, rounds, checks };
+  return { bob, rounds, checks, examples };
 }

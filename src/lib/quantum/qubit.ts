@@ -2,6 +2,15 @@ export type Complex = readonly [real: number, imaginary: number];
 export type Qubit = readonly [Complex, Complex];
 export type Basis = "Z" | "X";
 export type Bit = 0 | 1;
+export type BlochVector = readonly [x: number, y: number, z: number];
+
+export function blochVector([[ar, ai], [br, bi]]: Qubit): BlochVector {
+  return [
+    2 * (ar * br + ai * bi),
+    2 * (ar * bi - ai * br),
+    ar ** 2 + ai ** 2 - br ** 2 - bi ** 2,
+  ];
+}
 
 export const states = {
   "0": [[1, 0], [0, 0]],

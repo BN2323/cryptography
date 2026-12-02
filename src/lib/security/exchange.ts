@@ -23,8 +23,9 @@ export function distill(sifted: Simulation["sifted"], random = secureRandom) {
   const sampleSummary = { publicBits, errors, remaining: remaining.length };
   if (errors * 100 > SAMPLE_SIZE * CUTOFF) return { ...sampleSummary, status: "sample" } as const;
   const alice = remaining.map(row => row.aliceBit);
-  const { bob, rounds, checks } = reconcile(alice, remaining.map(row => row.bobBit), errors / SAMPLE_SIZE, random);
-  const summary = { ...sampleSummary, rounds, checks };
+  const { bob, rounds, checks, examples } = reconcile(alice, remaining.map(row => row.bobBit), errors / SAMPLE_SIZE, random);
+  const corrections = examples.map(example => ({ ...example, position: remaining[example.index].position }));
+  const summary = { ...sampleSummary, rounds, checks, corrections };
   if (alice.some((bit, index) => bit !== bob[index])) return { ...summary, status: "agreement" } as const;
   if (alice.length - checks - MARGIN < KEY_SIZE) return { ...summary, status: "budget" } as const;
   const seed = Array.from({ length: alice.length + KEY_SIZE - 1 }, () => Number(random() < 0.5) as Bit);
