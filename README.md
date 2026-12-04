@@ -81,7 +81,7 @@ Use **Play steps** to replay an inspected signal, the key-processing stages, a C
 
 Both parties and the channel run in a single teaching app. Simulation traces expose intermediate key material for inspection. Agreement is verified by comparing both strings directly. The 8% cutoff, 64-bit reserve, and one-bit deduction per parity query are illustrative choices. This budget supplies no finite-key secrecy guarantee. A deployed QKD protocol needs authenticated classical communication and a security analysis for its implementation.
 
-The original Python experiment is retained for reproducing the course results. Run `python -m backend.experiment` to obtain CSV rows for 200 trials per scenario. It is independent of the web application.
+The course report evaluates the same TypeScript simulation engine used by the browser app, using 200 seeded trials per scenario.
 
 ## References
 
