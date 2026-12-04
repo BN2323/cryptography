@@ -21,7 +21,7 @@ function project([x, y, z]: BlochVector, scale = 1): Point {
   ];
 }
 
-function drawSphere(ctx: CanvasRenderingContext2D, vector: BlochVector, basis: Basis) {
+function drawSphere(ctx: CanvasRenderingContext2D, vector: BlochVector, basis: Basis, vectorOpacity: number) {
   function line(points: Point[], color: string, width = 1, dashed = false) {
     ctx.beginPath();
     ctx.moveTo(...points[0]);
@@ -63,6 +63,7 @@ function drawSphere(ctx: CanvasRenderingContext2D, vector: BlochVector, basis: B
   }
 
   const tip = project(vector);
+  ctx.globalAlpha = vectorOpacity;
   line([[center, center], tip], "#aef4b7", 3);
   const angle = Math.atan2(tip[1] - center, tip[0] - center);
   const arrowSide = (offset: number): Point => [
@@ -74,10 +75,12 @@ function drawSphere(ctx: CanvasRenderingContext2D, vector: BlochVector, basis: B
   ctx.arc(center, center, 3, 0, 2 * Math.PI);
   ctx.fillStyle = "#aef4b7";
   ctx.fill();
+  ctx.globalAlpha = 1;
 }
 
 export function BlochSphere({ state, basis }: { state: Qubit; basis: Basis }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const previousState = useRef<BlochVector | null>(null);
   const [x, y, z] = blochVector(state);
   const coordinates = [x, y, z].map(number => (Math.abs(number) < 0.0005 ? 0 : number).toFixed(3));
 
@@ -89,7 +92,24 @@ export function BlochSphere({ state, basis }: { state: Qubit; basis: Basis }) {
     element.width = size * density;
     element.height = size * density;
     context.setTransform(density, 0, 0, density, 0, 0);
-    drawSphere(context, [x, y, z], basis);
+    const vector: BlochVector = [x, y, z];
+    const previous = previousState.current;
+    previousState.current = vector;
+    if (!previous || vector.every((value, axis) => value === previous[axis])
+        || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      drawSphere(context, vector, basis, 1);
+      return;
+    }
+    const started = performance.now();
+    let frame: number;
+    const animate = (now: number) => {
+      const progress = Math.min(1, (now - started) / 260);
+      context.clearRect(0, 0, size, size);
+      drawSphere(context, vector, basis, 0.42 + 0.58 * progress);
+      if (progress < 1) frame = requestAnimationFrame(animate);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
   }, [x, y, z, basis]);
 
   return <figure className="bloch-figure">
