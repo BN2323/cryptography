@@ -58,6 +58,8 @@ flowchart LR
 
 Start on the dashboard under **BB84 scenarios**. Its three scenarios use fixed seeds and run the same simulation code as the interactive controls. Use sample text because demo keys are repeatable. The simulator’s **Run exchange** button uses fresh browser randomness.
 
+Use **Play steps** to replay an inspected signal, the key-processing stages, a Cascade parity search, or the encrypted packet. Click any stage to pause and hold it while explaining.
+
 | Time | Action | Narration |
 | --- | --- | --- |
 | 0:00–0:20 | Show the dashboard; open **Ideal exchange**. | Alice and Bob use BB84 to agree on key bits. The message comes after the exchange. |
