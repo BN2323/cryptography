@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useWorkspace } from "@/components/workspace/provider";
 import { CascadeTrace } from "@/components/workspace/cascade-trace";
+import { ExchangeWalkthrough } from "@/components/workspace/exchange-walkthrough";
 import { CUTOFF, KEY_SIZE, MARGIN, SAMPLE_SIZE } from "@/lib/security/exchange";
 
 const decisions = {
@@ -27,6 +28,7 @@ export default function SecurityPage() {
           {(exchange.status === "ready" || exchange.status === "budget") && <div><dt>Reconciled bits</dt><dd>{exchange.remaining}</dd></div>}
           <div><dt>Final key material</dt><dd>{exchange.status === "ready" ? `${KEY_SIZE} bits` : "Unavailable"}</dd></div>
         </dl>}
+        {run && <ExchangeWalkthrough simulation={run.simulation} exchange={exchange} />}
         {exchange.status === "ready" && <Link className="button primary" href="/messaging/">Open Secure Messaging</Link>}
       </section>
       {"publicBits" in exchange && <section className="card"><h2>Public QBER sample</h2><dl className="readouts"><div><dt>Disclosed bits</dt><dd>{SAMPLE_SIZE}</dd></div><div><dt>Sample QBER</dt><dd>{(100 * exchange.errors / SAMPLE_SIZE).toFixed(1)}%</dd></div><div><dt>Abort cutoff</dt><dd>{CUTOFF}%</dd></div></dl>

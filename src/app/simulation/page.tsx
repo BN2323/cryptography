@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useWorkspace } from "@/components/workspace/provider";
 import { Switch } from "@/components/ui/switch";
 import { SignalCircuit } from "@/components/workspace/signal-circuit";
+import { SignalWalkthrough } from "@/components/workspace/exchange-walkthrough";
 
 const pct = (n: number | null) => n === null ? "—" : `${(100 * n).toFixed(1)}%`;
 
@@ -36,6 +37,7 @@ export default function SimulationPage() {
           <div><h3>Bob</h3><p>Measured {row.bobBit} in {row.bobBasis}</p><p>P(1) = {pct(row.probability)}</p></div>
         </div>
         <SignalCircuit row={row} />
+        <SignalWalkthrough key={JSON.stringify(row)} row={row} />
       </section>
       <section className="card table-card"><div className="card-heading"><h2>Basis sifting</h2><Link className="button primary" href="/security/">Review security</Link></div>
         <div className="table-scroll"><table><thead><tr><th>Position</th><th>Alice basis / bit</th><th>Bob basis / bit</th><th>Decision</th></tr></thead>

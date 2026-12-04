@@ -82,6 +82,22 @@ h3 { font-size: 1.01rem; font-weight: 720; margin-bottom: 5px; }
 .bloch-coordinates div { padding: 7px 9px; background: #224647; border-radius: 7px; }
 .bloch-coordinates dt { color: #cde3dc; font-size: .85rem; }
 .bloch-coordinates dd { margin: 0; font: 650 .93rem ui-monospace, monospace; }
+.process-walkthrough { margin-top: 18px; padding: 12px 0 14px; border-top: 1px solid var(--line); }
+.process-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.process-heading h3 { margin: 0; }
+.process-heading .quiet { min-height: 33px; padding: 4px 9px; font-size: .83rem; }
+.process-stages { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 9px; padding: 0; }
+.process-stages li { display: flex; }
+.process-stages button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font-size: .88rem; font-weight: 650; }
+.process-stages button:hover,.process-stages button[aria-current=step] { background: #268d7818; color: var(--accent); border-color: var(--accent); }
+.process-walkthrough .process-detail { margin: 0; padding: 8px 10px; border-radius: 7px; background: #268d7810; animation: step-reveal .28s ease-out; }
+.packet-transfer { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; margin: 12px 0 0; font-size: .88rem; font-weight: 700; }
+.packet-lane { position: relative; display: flex; justify-content: flex-end; align-items: center; height: 34px; }
+.packet-lane::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--accent); }
+.packet-marker { position: relative; padding: 4px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--accent); color: var(--accent); font: 650 .81rem ui-monospace, monospace; animation: packet-send .9s ease-in-out; }
+@keyframes step-reveal { from { opacity: .35; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes packet-send { from { position: absolute; right: calc(100% - 78px); } to { position: absolute; right: 0; } }
+@media (prefers-reduced-motion: reduce) { .process-walkthrough .process-detail,.packet-marker { animation: none; } }
 @media (max-width: 700px) { .quantum-lab-layout { grid-template-columns: minmax(0, 1fr); } }
 .card > p + :is(.actions, .table-scroll, details) { margin-top: 12px; }
 .card :is(h2,p) + .button { margin-top: 6px; }

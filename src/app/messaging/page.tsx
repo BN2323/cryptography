@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useWorkspace } from "@/components/workspace/provider";
+import { ProcessWalkthrough } from "@/components/workspace/process-walkthrough";
 import { decryptMessage, encryptMessage, type Packet } from "@/lib/encryption/message";
 import type { Exchange } from "@/lib/security/exchange";
 
@@ -45,7 +46,21 @@ function MessageLab({ exchange }: { exchange: Extract<Exchange, { status: "ready
     <section className="card"><h2>Bob · Receiver</h2><p>Bob derives his own key and authenticates the packet before displaying the plaintext.</p><div className="actions"><button className="button primary" disabled={!packet || busy} onClick={() => open(false)}>Open packet</button><button className="quiet" disabled={!packet || busy} onClick={() => open(true)}>Try a tampered packet</button></div>
     {outcome && <div role="status" className={outcome.ok ? "notice" : "notice error"}>{outcome.ok && <strong>Authenticated message</strong>}<p>{outcome.text}</p></div>}</section>
   </div>
-  {packet && <section className="card"><h2>Classical channel packet</h2><dl className="packet">{[
+  {packet && <section className="card"><h2>Classical channel packet</h2>
+    <div className="packet-transfer" aria-label="The encrypted packet travels from Alice to Bob">
+      <span>Alice</span><span className="packet-lane" aria-hidden="true"><span key={hex(packet.iv)} className="packet-marker">AES-GCM</span></span><span>Bob</span>
+    </div>
+    <ProcessWalkthrough key={hex(packet.iv)} title="Follow the packet" steps={[
+      { label: "Derive key", detail: "Alice uses HKDF with her private BB84 bits and the public salt. Bob can derive the same AES key from his own bits and that salt." },
+      { label: "Encrypt", detail: "AES-GCM uses the derived key and nonce to encrypt Alice’s message and produce an authentication tag." },
+      { label: "Send packet", detail: "The classical packet carries the ciphertext, tag, nonce, and salt. The AES key stays with Alice and Bob." },
+      { label: "Authenticate", detail: outcome?.ok
+        ? "Bob authenticated this packet and recovered the message."
+        : outcome
+          ? outcome.text
+          : "When Bob opens the packet, AES-GCM checks the tag. Bob sees the text only if the check succeeds." },
+    ]} />
+    <dl className="packet">{[
     ["Ciphertext", packet.ciphertext.slice(0, -16)], ["Authentication tag", packet.ciphertext.slice(-16)],
     ["Nonce", packet.iv], ["HKDF salt", packet.salt],
   ].map(([label, bytes]) => <div key={String(label)}><dt>{String(label)}</dt><dd><code>{hex(bytes as Uint8Array)}</code></dd></div>)}</dl></section>}</>;

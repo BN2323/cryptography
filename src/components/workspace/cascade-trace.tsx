@@ -1,4 +1,5 @@
 import type { Exchange } from "@/lib/security/exchange";
+import { ProcessWalkthrough } from "./process-walkthrough";
 
 type Reconciled = Extract<Exchange, { corrections: unknown }>;
 
@@ -12,6 +13,14 @@ export function CascadeTrace({ corrections }: { corrections: Reconciled["correct
     {corrections.map(correction => (
       <details key={correction.pass}>
         <summary>Pass {correction.pass} · Trace the correction at signal {correction.position}</summary>
+        <ProcessWalkthrough title="Replay the parity search" steps={[
+          { label: "Whole block", detail: `The ${correction.block.length}-bit block has different parities: Alice ${correction.block.alice}, Bob ${correction.block.bob}.` },
+          ...correction.splits.map(({ left, follow }, index) => ({
+            label: `Split ${index + 1}`,
+            detail: `The ${left.length}-bit left half has parity ${left.alice} for Alice and ${left.bob} for Bob. Continue in the ${follow.toLowerCase()} half.`,
+          })),
+          { label: "Flip bit", detail: `Only signal ${correction.position} remains. Bob changes ${correction.before} to ${correction.after}.` },
+        ]} />
         <p>The first correction in this pass began with a {correction.block.length}-bit block. Alice’s parity was <strong>{correction.block.alice}</strong> and Bob’s was <strong>{correction.block.bob}</strong>, so at least one bit disagreed.</p>
         {correction.splits.length > 0 && <>
           <p>Cascade checks the left half each time. A mismatch means the left half contains an odd number of differences. If the parities match, the right half contains an odd number.</p>
