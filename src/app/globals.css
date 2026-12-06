@@ -284,3 +284,27 @@ summary { color: var(--accent); font-weight: 650; }
 .calculation-detail summary { cursor: pointer; font-weight: 600; }
 .calculation-detail ol { list-style: decimal; padding-inline-start: 1.4rem; }
 .calculation-detail li { margin-block: .65rem; }
+
+@media (max-width: 860px) {
+  .two-column, .quantum-lab-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 580px) {
+  :root { --workspace-gutter: 14px; }
+  .rail nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .rail nav a { gap: 8px; min-height: 44px; font-size: .84rem; white-space: normal; }
+  .topbar { flex-wrap: wrap; column-gap: 8px; }
+  .topbar-actions { margin-inline-start: auto; gap: 6px; }
+  .topbar .session-reset, .theme-toggle { min-height: 44px; }
+  .setup .field { flex: 1 1 100%; max-width: none; }
+  .setup input, .setup select, .field textarea { min-width: 0; width: 100%; }
+  .table-scroll { max-width: 100%; }
+  th, td { padding: 8px 7px; }
+  th { white-space: normal; }
+  .pagination { flex-wrap: wrap; }
+  .calculation-detail { padding-inline: .75rem; overflow-wrap: anywhere; }
+}
