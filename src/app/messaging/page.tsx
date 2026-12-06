@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useWorkspace } from "@/components/workspace/provider";
 import { ProcessWalkthrough } from "@/components/workspace/process-walkthrough";
-import { decryptMessage, encryptMessage, type Packet } from "@/lib/encryption/message";
+import { decryptMessage, encryptMessage, KEY_INFO, type Packet } from "@/lib/encryption/message";
 import type { Exchange } from "@/lib/security/exchange";
 
 const hex = (bytes: Uint8Array) => Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
@@ -60,6 +60,14 @@ function MessageLab({ exchange }: { exchange: Extract<Exchange, { status: "ready
           ? outcome.text
           : "When Bob opens the packet, AES-GCM checks the tag. Bob sees the text only if the check succeeds." },
     ]} />
+    <details className="calculation-detail">
+      <summary>Show how this packet was encrypted</summary>
+      <ol>
+        <li><strong>Derive the key.</strong> HKDF-SHA-256 combines Alice's {exchange.alice.length} Toeplitz output bits with the {packet.salt.length}-byte public salt below and the context label <code>{KEY_INFO}</code> to derive a 256-bit AES key.</li>
+        <li><strong>Encrypt and tag.</strong> Web Crypto uses the AES key and the {packet.iv.length}-byte nonce below to encrypt {packet.ciphertext.length - 16} bytes of UTF-8 text. It produces {packet.ciphertext.length - 16} bytes of ciphertext and a 16-byte authentication tag.</li>
+        <li><strong>Verify and decrypt.</strong> Bob derives the same AES key using his own Toeplitz output and the same salt and label. AES-GCM checks the packet before returning the text. The tamper button flips one bit and keeps the original tag, causing verification to fail.</li>
+      </ol>
+    </details>
     <dl className="packet">{[
     ["Ciphertext", packet.ciphertext.slice(0, -16)], ["Authentication tag", packet.ciphertext.slice(-16)],
     ["Nonce", packet.iv], ["HKDF salt", packet.salt],

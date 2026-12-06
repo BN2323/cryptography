@@ -1,11 +1,13 @@
 import type { Bit } from "../quantum/qubit";
 
+export const KEY_INFO = "Quantum Courier AES-GCM v1";
+
 async function deriveKey(bits: Bit[], salt: Uint8Array<ArrayBuffer>, usage: KeyUsage) {
   const bytes = new Uint8Array(32);
   bits.forEach((bit, index) => { bytes[index >> 3] |= bit << (7 - index % 8); });
   const material = await crypto.subtle.importKey("raw", bytes, "HKDF", false, ["deriveKey"]);
   return crypto.subtle.deriveKey(
-    { name: "HKDF", hash: "SHA-256", salt, info: new TextEncoder().encode("Quantum Courier AES-GCM v1") },
+    { name: "HKDF", hash: "SHA-256", salt, info: new TextEncoder().encode(KEY_INFO) },
     material, { name: "AES-GCM", length: 256 }, false, [usage],
   );
 }
