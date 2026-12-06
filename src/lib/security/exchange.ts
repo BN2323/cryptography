@@ -7,9 +7,12 @@ export const KEY_SIZE = 256;
 export const CUTOFF = 8;
 export const MARGIN = 64;
 
+const coefficient = (seed: Bit[], width: number, row: number, column: number) =>
+  seed[row + width - 1 - column];
+
 export function toeplitz(bits: Bit[], seed: Bit[], length: number): Bit[] {
   return Array.from({ length }, (_, row) => bits.reduce(
-    (parity, bit, column) => (parity ^ (bit & seed[row + bits.length - 1 - column])) as Bit, 0 as Bit,
+    (parity, bit, column) => (parity ^ (bit & coefficient(seed, bits.length, row, column))) as Bit, 0 as Bit,
   ));
 }
 
@@ -29,7 +32,15 @@ export function distill(sifted: Simulation["sifted"], random = secureRandom) {
   if (alice.some((bit, index) => bit !== bob[index])) return { ...summary, status: "agreement" } as const;
   if (alice.length - checks - MARGIN < KEY_SIZE) return { ...summary, status: "budget" } as const;
   const seed = Array.from({ length: alice.length + KEY_SIZE - 1 }, () => Number(random() < 0.5) as Bit);
-  return { ...summary, status: "ready", alice: toeplitz(alice, seed, KEY_SIZE), bob: toeplitz(bob, seed, KEY_SIZE) } as const;
+  const aliceOutput = toeplitz(alice, seed, KEY_SIZE);
+  const firstRow = alice.map((_, column) => coefficient(seed, alice.length, 0, column));
+  const toeplitzTrace = {
+    inputPreview: alice.slice(0, 12).join(""),
+    rowPreview: firstRow.slice(0, 12).join(""),
+    selectedOnes: alice.filter((bit, column) => bit === 1 && firstRow[column] === 1).length,
+    output: aliceOutput[0],
+  };
+  return { ...summary, status: "ready", alice: aliceOutput, bob: toeplitz(bob, seed, KEY_SIZE), toeplitzTrace } as const;
 }
 
 export type Exchange = ReturnType<typeof distill>;

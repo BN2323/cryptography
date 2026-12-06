@@ -35,7 +35,16 @@ export default function SecurityPage() {
         <details><summary>Inspect revealed bits</summary><div className="table-scroll sample-scroll"><table><thead><tr><th>Position</th><th>Alice</th><th>Bob</th></tr></thead><tbody>{exchange.publicBits.map(row => <tr key={row.position}><td>{row.position}</td><td>{row.aliceBit}</td><td>{row.bobBit}</td></tr>)}</tbody></table></div></details>
       </section>}
       {"rounds" in exchange && <section className="card"><h2>Cascade reconciliation</h2><p>{exchange.checks} parity queries across four passes.</p><div className="table-scroll"><table><thead><tr><th>Pass</th><th>Block size</th><th>Parity queries</th><th>Bits corrected</th></tr></thead><tbody>{exchange.rounds.map((round, index) => <tr key={index}><td>{index + 1}</td><td>{round.size}</td><td>{round.checks}</td><td>{round.corrected}</td></tr>)}</tbody></table></div><CascadeTrace corrections={exchange.corrections} /></section>}
-      {exchange.status === "ready" && <section className="card"><h2>Toeplitz privacy amplification</h2><p>A shared random Toeplitz matrix compresses {exchange.remaining} reconciled bits to {KEY_SIZE} bits. The teaching budget deducts one bit per parity query and reserves {MARGIN} bits.</p><details><summary>Inspect demo key material</summary><dl className="packet"><dt>Alice</dt><dd><code>{exchange.alice.join("")}</code></dd><dt>Bob</dt><dd><code>{exchange.bob.join("")}</code></dd></dl></details></section>}
+      {exchange.status === "ready" && <section className="card"><h2>Toeplitz privacy amplification</h2><p>A shared random Toeplitz matrix compresses {exchange.remaining} reconciled bits to {KEY_SIZE} bits. The teaching budget deducts one bit per parity query and reserves {MARGIN} bits.</p><details className="calculation-detail">
+        <summary>Show how Toeplitz calculates the first key bit</summary>
+        <p>A 1 in the matrix row selects the input bit at that position, and a 0 skips it.</p>
+        <dl className="packet">
+          <div><dt>First 12 reconciled bits</dt><dd><code>{exchange.toeplitzTrace.inputPreview}</code></dd></div>
+          <div><dt>First 12 entries of row 1</dt><dd><code>{exchange.toeplitzTrace.rowPreview}</code></dd></div>
+        </dl>
+        <p>Across the full row, there are {exchange.toeplitzTrace.selectedOnes} selected ones. An even count gives 0 and an odd count gives 1. The first bit of both keys below is <strong>{exchange.toeplitzTrace.output}</strong>.</p>
+        <p>Each of the {KEY_SIZE} rows produces one bit. This run has a teaching budget of {exchange.remaining} − {exchange.checks} − {MARGIN} = {exchange.remaining - exchange.checks - MARGIN} bits, enough for the app's {KEY_SIZE}-bit output.</p>
+      </details><details><summary>Inspect demo key material</summary><dl className="packet"><dt>Alice</dt><dd><code>{exchange.alice.join("")}</code></dd><dt>Bob</dt><dd><code>{exchange.bob.join("")}</code></dd></dl></details></section>}
       <p className="scope-note">Both parties run in this browser. The app verifies reconciliation directly and uses an illustrative compression budget. Production QKD requires authenticated classical communication and a finite-key security analysis.</p>
     </>}
   </>;

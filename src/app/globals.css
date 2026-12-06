@@ -279,3 +279,8 @@ summary { color: var(--accent); font-weight: 650; }
 [data-theme=dark] .circuit-segment li.circuit-bit { background: #285444; color: #c5f3de; border-color: #659984; }
 [data-theme=dark] .packet dd { color: #a5e1c8; }
 [data-theme=dark] .lab-plate { border-color: #426861; }
+
+.calculation-detail { margin-block: 1rem; padding: .85rem 1rem; border: 1px solid currentColor; border-radius: .7rem; }
+.calculation-detail summary { cursor: pointer; font-weight: 600; }
+.calculation-detail ol { list-style: decimal; padding-inline-start: 1.4rem; }
+.calculation-detail li { margin-block: .65rem; }
