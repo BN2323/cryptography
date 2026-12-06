@@ -308,3 +308,11 @@ summary { color: var(--accent); font-weight: 650; }
   .pagination { flex-wrap: wrap; }
   .calculation-detail { padding-inline: .75rem; overflow-wrap: anywhere; }
 }
+
+.toeplitz-visual { margin: 1rem 0; }
+.toeplitz-visual figcaption { font-weight: 720; margin-block-end: .35rem; }
+.toeplitz-table { font-variant-numeric: tabular-nums; }
+.toeplitz-table :is(th, td) { text-align: center; }
+.toeplitz-table :is(th, td):first-child { text-align: start; white-space: nowrap; }
+.toeplitz-table td[data-selected=true] { background: #268d7824; color: var(--accent); font-weight: 750; }
+.toeplitz-result > div:last-child { border: 1px solid var(--accent); }
