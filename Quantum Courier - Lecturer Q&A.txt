@@ -1,0 +1,195 @@
+﻿QUANTUM COURIER — LECTURER Q&A PRACTICE SHEET
+
+Practice aloud. Give the short answer first, then point to the relevant screen.
+The names below follow the proposed presentation split. When asked about your personal contribution, describe what you actually implemented, tested, documented, or prepared.
+
+THA BUNNAROTH — ARCHITECTURE AND INTEGRATION
+
+1. What is the goal of the project?
+   To demonstrate how BB84 establishes shared key material and how Alice and Bob use that material to protect a real text message with classical encryption.
+2. Why is there no backend?
+   The browser simulates the qubits and both participants, keeps the demo state, and runs HKDF and AES-GCM through Web Crypto. The demo needs no database or server-side processing.
+3. How is it deployed?
+   Next.js builds static files that can be hosted on a static host. The deployed site should use HTTPS so Web Crypto is available.
+4. Is this a real quantum-secure messenger?
+   The AES-GCM operation is real. The quantum channel, Alice, Bob, and Eve are simulated in one browser. A real QKD system needs quantum hardware, an authenticated classical channel, and a security analysis for its implementation.
+5. What value does the project add?
+   It connects qubit preparation and measurement, sifting, attack detection, key processing, and encrypted messaging in one demo. We can show where an exchange succeeds or stops.
+6. What was your personal contribution?
+   Name a specific part you worked on. Then explain how you verified it using a demo run or test.
+
+SOUT PANHAVON — QUANTUM LAB
+
+7. How is a qubit different from a classical bit?
+   We represent it with two complex amplitudes. Their squared magnitudes give the probabilities of the two Z-basis outcomes. A measurement returns one classical outcome.
+8. What are the four BB84 states?
+   The Z basis uses |0⟩ and |1⟩. The X basis uses |+⟩ and |−⟩. Each basis encodes a 0 and a 1.
+9. Why does the circuit start in |0⟩?
+   It is the circuit’s chosen initial state. From it, an X gate prepares |1⟩. Applying H to |0⟩ or |1⟩ prepares |+⟩ or |−⟩. A physical BB84 device can prepare the corresponding polarization directly.
+10. Why does Bob sometimes use H?
+    The circuit measures in Z by default. H before that measurement implements an X-basis measurement. Bob chooses his basis independently before measuring.
+11. What happens if you measure |+⟩?
+    In X you get bit 0 with certainty. In Z you get 0 or 1 with equal probability. Prepare |+⟩ again before demonstrating the other basis.
+12. Is |+i⟩ a BB84 state?
+    The lab shows it as an example along the positive Y axis. Our BB84 exchange uses the Z and X bases.
+
+SORN LEANG — BB84 CIRCUIT AND SIFTING
+
+13. Why does one circuit represent 1,024 qubits?
+    The circuit represents one signal. The simulator applies the same preparation and measurement rules independently to 1,024 signals, each with its own choices. BB84 in this demo needs no entanglement.
+14. If Alice sends |+⟩, why can’t Bob just look at it and pick X?
+    The state name is a label the simulator shows the audience. Bob receives the state and chooses a measurement. A single unknown BB84 state cannot always be identified exactly.
+15. What does a 0 or 1 in the table mean?
+    Alice’s column gives the bit she encoded, together with her basis. Bob’s column gives the outcome he measured, together with his chosen basis.
+16. What do they reveal during sifting?
+    Alice and Bob announce their basis choices and discard positions where the bases differ. Roughly half usually survive when their choices are uniform and independent.
+17. Does BB84 send the message or the finished key?
+    Alice encodes random bits as qubits. After measurement and processing, both sides produce shared key material locally. AES-GCM later carries the actual message as ciphertext.
+
+TRY BUNHENG — EVE, NOISE, AND QBER
+
+18. Why does full intercept-resend give about 25% QBER?
+    Among positions Alice and Bob keep, Eve guesses the wrong basis half the time. In those cases Bob gets the wrong bit half the time. One-half times one-half gives 25% on average.
+19. Can high QBER prove Eve was present?
+    Noise can also produce mismatches. High QBER gives a reason to abort. In our demo we know which scenario was enabled.
+20. Why reveal 64 bits and then throw them away?
+    The random public sample estimates disagreement in the sifted bits. Once revealed, those positions are excluded from the secret material.
+21. What if all 64 sample bits match while other bits differ?
+    That can happen. Zero percent refers to the sample. The ideal demo has zero introduced errors because Eve and noise are disabled.
+22. Is 8% a universal BB84 standard?
+    The app uses 8% as its teaching cutoff. A real threshold depends on security assumptions, the amount of data, and post-processing.
+23. How do we reliably show each case?
+    Use Ideal exchange to show the pass, Noise and correction to show Cascade, and Eve intercepts to show an abort. These guided runs are repeatable.
+
+SON NEVALY — CASCADE AND TOEPLITZ
+
+24. What is a parity query?
+    Alice and Bob compare whether a block contains an even or odd number of ones. A mismatch means there is an odd number of disagreements in that block.
+25. What if two errors cancel out in parity?
+    The same parity can hide an even number of errors. Later passes shuffle and regroup positions, making hidden errors easier to find. The simulator verifies whether the final reconciled strings agree.
+26. How does Cascade find the exact wrong bit?
+    It divides a block with mismatched parity and tests smaller groups until it isolates a single mismatched position. Bob flips the bit at that position.
+27. Why run Cascade and Toeplitz if QBER is 0%?
+    Zero sample errors can coexist with errors outside the sample. In the ideal run, Cascade finds nothing to correct, but public parity checks still reveal information. Privacy amplification reduces how much information exposed about the input can carry over to the final key.
+28. How does Toeplitz turn 419 bits into 256?
+    Use the on-screen visual. Each row has 419 entries. A matrix 1 includes the corresponding input bit and a matrix 0 contributes zero. XOR across the whole row gives one bit. The 256 rows give 256 output bits.
+29. Why do Alice and Bob get the same output?
+    They start with matching reconciled strings and use the same public Toeplitz matrix. The calculation is deterministic for those inputs.
+30. What if we send only 256 qubits?
+    About 128 would typically survive sifting. The app also needs to exclude the public sample and account for parity disclosures and its teaching margin. With too little material it stops before unlocking messaging.
+31. Why did 419 bits pass the budget check?
+    In the example, 419 bits remained after sampling. Deduct five parity queries and the 64-bit teaching margin for a budget of 350 bits. The demo requires at least 256. This budget is a teaching model.
+
+KI ARIFIN — HKDF AND AES-GCM
+
+32. Why use BB84 if AES already encrypts messages?
+    AES requires Alice and Bob to share a secret key. BB84 demonstrates a way to establish shared key material and detect excessive disturbance. AES-GCM then protects the message.
+33. Why AES instead of RSA?
+    Both sides already have matching secret material. AES-GCM can use a shared key to encrypt and authenticate the message. RSA is an asymmetric system and serves a different role.
+34. Why use HKDF if Toeplitz already gives 256 bits?
+    HKDF derives a key specifically for AES-GCM from that material using a salt and context label. A longer derived key cannot add entropy to weak input.
+35. What is the difference between salt and nonce?
+    The public HKDF salt belongs to key derivation. The public nonce belongs to AES-GCM and must be unique for encryptions under the same key.
+36. What is sent through the classical channel?
+    The packet contains ciphertext, a nonce, an authentication tag, and the HKDF salt. Alice and Bob derive the AES key locally.
+37. What does the tamper button prove?
+    It flips one ciphertext bit while keeping the original tag. Bob’s authentication check fails and he sees no decrypted text from that packet.
+38. Why is the demo key visible on Security Analysis?
+    The browser acts as both participants and offers a teaching view of their matching output. A deployed messaging system would keep secret key material inside each participant’s trusted environment.
+
+FINAL GROUP REHEARSAL
+
+Dashboard → Quantum Lab → ideal BB84 exchange → Security Analysis and Toeplitz → encrypted message → tampered packet → noise correction → Eve abort.
+At each handoff, say which value the next person receives: measured outcomes, sifted bits, reconciled bits, Toeplitz output, or encrypted packet.
+
+TOEPLITZ DEEP DIVE — WORKED EXAMPLE AND FOLLOW-UP QUESTIONS
+
+The job of each step
+  Cascade helps Alice and Bob agree.
+  Toeplitz privacy amplification reduces what Eve could know about their shared bits.
+  HKDF derives the key used by AES-GCM.
+  AES-GCM protects the message.
+
+Work this example aloud before opening the demo
+
+                      Column   1  2  3  4
+             Reconciled bits   1  0  1  1
+                Matrix row 1   1  1  0  1
+             Contributions     1  0  0  1  → two ones   → output 0
+
+             Reconciled bits   1  0  1  1
+                Matrix row 2   0  1  1  0
+             Contributions     0  0  1  0  → one one    → output 1
+
+  Each column contributes input AND matrix bit. When the matrix bit is 1,
+  copy the input bit. When it is 0, contribute 0. XOR the contributions.
+  XOR is addition modulo 2. Each pair of ones cancels, so an even count
+  produces 0 and an odd count produces 1. The result is 01.
+
+Why "Toeplitz"?
+  Entries repeat along every top-left to bottom-right diagonal. In the
+  example, row 2 is row 1 shifted right by one position with a new leftmost
+  entry. A 256-by-419 matrix is specified by 419 + 256 - 1 = 674 shared
+  random bits. These are the matrix seed. They describe the rule and can
+  be public. The reconciled input is where the secret randomness comes from.
+
+How can a public rule help?
+  In the toy example, suppose Eve knows the first two input bits, 1 and 0.
+  Then she knows output bit 1 is 1 XOR input bit 4 and output bit 2 is
+  input bit 3. If bits 3 and 4 are still independent and unpredictable
+  to her, both outputs are still unpredictable to her. In real QKD,
+  the allowable output length depends on a bound on Eve's information.
+  If she knows the whole input, she can calculate the whole output.
+
+What exactly do I click and say?
+  Open Security Analysis after the ideal exchange. Expand "Show how
+  Toeplitz calculates the first key bit." Point at one selected column
+  with an input 1 and one column with a matrix 0. Say, "These first
+  columns are a preview. The app counts contributions across the full
+  row. Even gives 0 and odd gives 1. That is one output bit. Every row
+  uses the same input string and gives one bit, so 256 rows give 256 bits."
+  Expand "Inspect demo key material" and show the matching outputs.
+
+Why do this when no errors occur?
+  Error and secrecy answer different questions. In the ideal demo, Eve
+  and noise are off, so the simulator introduced no errors. The displayed
+  0% QBER describes the public sample. The Cascade parity checks still
+  disclose facts about the remaining bits, even with zero corrections.
+  The demo runs the same privacy amplification step on every successful
+  exchange. If you truly already had uniform secret bits with zero
+  leakage and knew that, there would be no privacy leakage to reduce.
+
+What happens to the "missing" bits?
+  There is no list of 163 positions to delete from 419 to 256. Each
+  output is computed as a parity of selected inputs. The 64 public
+  sample bits were actually removed earlier. Parity queries and the
+  64-bit margin are budget deductions. All 419 reconciled positions
+  are still available as columns for the matrix calculation.
+
+Why 256 and what if there is too little material?
+  256 is the app's target for this demo. In the 419-bit example,
+  419 - 5 parity queries - 64 reserved bits gives a teaching budget
+  of 350. The demo allows 256 because 350 is at least 256. If the budget
+  falls short, messaging stays locked. A real system chooses an output
+  length using a finite-key analysis that accounts for what Eve might
+  know and how much was disclosed. The teaching budget alone does not
+  establish a production security guarantee.
+
+Could we just take the first 256 bits?
+  Eve might already know some of those exact positions. Universal
+  hashing uses a shared random mixing rule and an output length chosen
+  from the available secret randomness. A hash cannot create secrecy
+  from a fully known input.
+
+What if Alice and Bob's input differs by one bit?
+  That difference toggles every output row that selects the differing
+  position. This is why they reconcile and verify agreement first.
+
+Where does this happen?
+  Toeplitz is classical post-processing in the browser after the
+  simulated quantum transmission. Its 256-bit output feeds HKDF.
+  AES-GCM uses the derived AES key to encrypt the message.
+
+Reading
+  https://www.nature.com/articles/s41598-019-50290-1
+  https://arxiv.org/abs/quant-ph/0403133

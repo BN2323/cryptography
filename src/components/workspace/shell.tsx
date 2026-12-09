@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Atom, CircleCheck, CircleMinus, FlaskConical, LayoutDashboard, LockKeyhole, Radio, RotateCcw, ShieldCheck } from "lucide-react";
+import { Activity, Atom, ChartNoAxesColumn, CircleCheck, CircleMinus, FlaskConical, LayoutDashboard, LockKeyhole, Radio, RotateCcw, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { useWorkspace } from "./provider";
 import { DemoTrail } from "./demo-controls";
@@ -14,6 +14,7 @@ const pages = [
   { path: "/simulation/", title: "BB84 Simulation", icon: Radio },
   { path: "/security/", title: "Security Analysis", icon: ShieldCheck },
   { path: "/messaging/", title: "Secure Messaging", icon: LockKeyhole },
+  { path: "/evaluation/", title: "Evaluation Lab", icon: ChartNoAxesColumn },
 ];
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {

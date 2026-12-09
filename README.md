@@ -89,3 +89,9 @@ The course report evaluates the same TypeScript simulation engine used by the br
 - [Renner and König, universal hashing for privacy amplification](https://arxiv.org/abs/quant-ph/0403133)
 - [RFC 5869, HKDF](https://datatracker.ietf.org/doc/html/rfc5869)
 - [NIST SP 800-38D, GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final)
+
+## AI assistance record
+
+OpenAI Codex (GPT-6.2 Sol) assisted with this project. The application uses a TypeScript single-qubit simulator running in the browser, with Web Crypto for HKDF and AES-GCM. The Evaluation Lab uses a browser Web Worker. The archived Python experiment is separate from the website runtime.
+
+Confirmed AI-generated or AI-revised code includes the Toeplitz explanation in Security Analysis, the packet walkthrough in Secure Messaging, the Signal Inspector and responsive layout changes, and the Evaluation Lab engine, worker, interface, and test. AI also generated and ran a separate evaluation recheck script and assisted with interpreting the results. This records confirmed uses; commit authorship alone does not establish who authored each line of the core protocol code.
