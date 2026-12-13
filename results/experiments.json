@@ -1,0 +1,369 @@
+{
+  "settings": {
+    "seed": 2026,
+    "qubits_per_point": 20000,
+    "trials": 300,
+    "qubits_per_trial": 1024,
+    "trial_noise_rate": 0.05
+  },
+  "error_rate": [
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.0,
+      "expected": 0.0,
+      "measured": 0.0
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.1,
+      "expected": 0.025,
+      "measured": 0.025267538644470868
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.2,
+      "expected": 0.05,
+      "measured": 0.05183499851617371
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.3,
+      "expected": 0.075,
+      "measured": 0.07023545985107668
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.4,
+      "expected": 0.1,
+      "measured": 0.09419199518507373
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.5,
+      "expected": 0.125,
+      "measured": 0.13158953722334005
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.6,
+      "expected": 0.15,
+      "measured": 0.14953271028037382
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.7,
+      "expected": 0.175,
+      "measured": 0.1798196737919157
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.8,
+      "expected": 0.2,
+      "measured": 0.20497833316537337
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 0.9,
+      "expected": 0.225,
+      "measured": 0.22787456445993032
+    },
+    {
+      "noise_rate": 0,
+      "eve_rate": 1.0,
+      "expected": 0.25,
+      "measured": 0.25085530287784263
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.0,
+      "expected": 0.05,
+      "measured": 0.04955770004020909
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.1,
+      "expected": 0.07250000000000001,
+      "measured": 0.07358870967741936
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.2,
+      "expected": 0.095,
+      "measured": 0.0910178446814874
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.3,
+      "expected": 0.11750000000000001,
+      "measured": 0.11491590291066572
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.4,
+      "expected": 0.14,
+      "measured": 0.1341548942991684
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.5,
+      "expected": 0.1625,
+      "measured": 0.15906114636848998
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.6,
+      "expected": 0.185,
+      "measured": 0.18740659559629372
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.7,
+      "expected": 0.20750000000000002,
+      "measured": 0.2084507042253521
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.8,
+      "expected": 0.23000000000000004,
+      "measured": 0.22160167547621423
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 0.9,
+      "expected": 0.2525,
+      "measured": 0.2654491609081935
+    },
+    {
+      "noise_rate": 0.05,
+      "eve_rate": 1.0,
+      "expected": 0.275,
+      "measured": 0.2695887120984689
+    }
+  ],
+  "abort": [
+    {
+      "eve_rate": 0,
+      "sample_size": 20,
+      "cutoff": 0.08,
+      "aborts": 60,
+      "abort_rate": 0.2
+    },
+    {
+      "eve_rate": 0,
+      "sample_size": 20,
+      "cutoff": 0.11,
+      "aborts": 18,
+      "abort_rate": 0.06
+    },
+    {
+      "eve_rate": 0,
+      "sample_size": 50,
+      "cutoff": 0.08,
+      "aborts": 34,
+      "abort_rate": 0.11333333333333333
+    },
+    {
+      "eve_rate": 0,
+      "sample_size": 50,
+      "cutoff": 0.11,
+      "aborts": 12,
+      "abort_rate": 0.04
+    },
+    {
+      "eve_rate": 0,
+      "sample_size": 100,
+      "cutoff": 0.08,
+      "aborts": 22,
+      "abort_rate": 0.07333333333333333
+    },
+    {
+      "eve_rate": 0,
+      "sample_size": 100,
+      "cutoff": 0.11,
+      "aborts": 1,
+      "abort_rate": 0.0033333333333333335
+    },
+    {
+      "eve_rate": 0,
+      "sample_size": 200,
+      "cutoff": 0.08,
+      "aborts": 7,
+      "abort_rate": 0.023333333333333334
+    },
+    {
+      "eve_rate": 0,
+      "sample_size": 200,
+      "cutoff": 0.11,
+      "aborts": 0,
+      "abort_rate": 0.0
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 20,
+      "cutoff": 0.08,
+      "aborts": 163,
+      "abort_rate": 0.5433333333333333
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 20,
+      "cutoff": 0.11,
+      "aborts": 83,
+      "abort_rate": 0.27666666666666667
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 50,
+      "cutoff": 0.08,
+      "aborts": 158,
+      "abort_rate": 0.5266666666666666
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 50,
+      "cutoff": 0.11,
+      "aborts": 117,
+      "abort_rate": 0.39
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 100,
+      "cutoff": 0.08,
+      "aborts": 186,
+      "abort_rate": 0.62
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 100,
+      "cutoff": 0.11,
+      "aborts": 90,
+      "abort_rate": 0.3
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 200,
+      "cutoff": 0.08,
+      "aborts": 226,
+      "abort_rate": 0.7533333333333333
+    },
+    {
+      "eve_rate": 0.2,
+      "sample_size": 200,
+      "cutoff": 0.11,
+      "aborts": 66,
+      "abort_rate": 0.22
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 20,
+      "cutoff": 0.08,
+      "aborts": 241,
+      "abort_rate": 0.8033333333333333
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 20,
+      "cutoff": 0.11,
+      "aborts": 168,
+      "abort_rate": 0.56
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 50,
+      "cutoff": 0.08,
+      "aborts": 250,
+      "abort_rate": 0.8333333333333334
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 50,
+      "cutoff": 0.11,
+      "aborts": 225,
+      "abort_rate": 0.75
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 100,
+      "cutoff": 0.08,
+      "aborts": 286,
+      "abort_rate": 0.9533333333333334
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 100,
+      "cutoff": 0.11,
+      "aborts": 232,
+      "abort_rate": 0.7733333333333333
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 200,
+      "cutoff": 0.08,
+      "aborts": 300,
+      "abort_rate": 1.0
+    },
+    {
+      "eve_rate": 0.4,
+      "sample_size": 200,
+      "cutoff": 0.11,
+      "aborts": 264,
+      "abort_rate": 0.88
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 20,
+      "cutoff": 0.08,
+      "aborts": 294,
+      "abort_rate": 0.98
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 20,
+      "cutoff": 0.11,
+      "aborts": 284,
+      "abort_rate": 0.9466666666666667
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 50,
+      "cutoff": 0.08,
+      "aborts": 300,
+      "abort_rate": 1.0
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 50,
+      "cutoff": 0.11,
+      "aborts": 300,
+      "abort_rate": 1.0
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 100,
+      "cutoff": 0.08,
+      "aborts": 300,
+      "abort_rate": 1.0
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 100,
+      "cutoff": 0.11,
+      "aborts": 300,
+      "abort_rate": 1.0
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 200,
+      "cutoff": 0.08,
+      "aborts": 300,
+      "abort_rate": 1.0
+    },
+    {
+      "eve_rate": 1,
+      "sample_size": 200,
+      "cutoff": 0.11,
+      "aborts": 300,
+      "abort_rate": 1.0
+    }
+  ]
+}

@@ -7,3 +7,4 @@
 | 2026-12-14 | `quantum/bb84.py`, `quantum/test_bb84.py` | Claude Code wrote the code and tests | To fill in after running and reviewing it |
 | 2026-12-14 | Eve in `quantum/bb84.py`, new tests, `quantum/compare_eve.py` | Claude Code wrote the code and tests, and checked the results against slide 25 | To fill in after running and reviewing it |
 | 2026-12-14 | Noise in `quantum/bb84.py`, new tests, `quantum/compare_noise.py` | Claude Code suggested depolarizing noise and the four levels, and wrote the code and tests | Agreed to the noise type and levels. Review to fill in |
+| 2026-12-14 | `quantum/experiments.py`, `quantum/plots.py`, graphs 1 and 2 | Claude Code wrote and ran the experiments, drew the graphs, and checked that the simulator randomness is independent | Agreed to compare 8% and 11% cutoffs. The team writes what the graphs mean |
