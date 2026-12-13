@@ -1,10 +1,11 @@
-"""BB84: Alice sends qubits to Bob, and Eve may intercept some of them. No noise yet."""
+"""BB84: Alice sends qubits to Bob, and Eve may intercept some of them. The channel can be noisy."""
 
 import random
 import sys
 
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
+from qiskit_aer.noise import NoiseModel, depolarizing_error
 
 
 def build_circuit(bit, alice_basis, bob_basis, eve_basis=None):
@@ -28,6 +29,10 @@ def build_circuit(bit, alice_basis, bob_basis, eve_basis=None):
             circuit.h(0)
         circuit.barrier()
 
+    # The channel to Bob. "id" does nothing by itself, but noise is attached to it.
+    circuit.id(0)
+    circuit.barrier()
+
     # Bob: Qiskit measures in Z, so H comes first to measure in X.
     if bob_basis == "X":
         circuit.h(0)
@@ -35,13 +40,28 @@ def build_circuit(bit, alice_basis, bob_basis, eve_basis=None):
     return circuit
 
 
-def run_bb84(count, eve_rate=0.0, seed=None):
+def channel_noise(noise_rate):
+    """Depolarizing noise that makes Bob wrong with probability noise_rate.
+
+    Depolarizing noise replaces the qubit with a completely random one. A random
+    qubit still gives the right bit half the time, so we replace twice as many
+    qubits as the number of errors we want.
+    """
+    model = NoiseModel()
+    model.add_all_qubit_quantum_error(depolarizing_error(2 * noise_rate, 1), ["id"])
+    return model
+
+
+def run_bb84(count, eve_rate=0.0, noise_rate=0.0, seed=None):
     """Send `count` qubits and return one row per qubit.
 
     eve_rate is the chance that Eve intercepts each qubit, from 0 to 1.
+    noise_rate is the error rate that noise causes when there is no Eve, from 0 to 0.5.
     """
     if not 0 <= eve_rate <= 1:
         raise ValueError("eve_rate must be between 0 and 1")
+    if not 0 <= noise_rate <= 0.5:
+        raise ValueError("noise_rate must be between 0 and 0.5")
     rng = random.Random(seed)
     alice_bits = [rng.randrange(2) for _ in range(count)]
     alice_bases = [rng.choice("ZX") for _ in range(count)]
@@ -52,7 +72,8 @@ def run_bb84(count, eve_rate=0.0, seed=None):
     choices = zip(alice_bits, alice_bases, bob_bases, eve_bases)
     circuits = [build_circuit(*choice) for choice in choices]
     # One shot each: every qubit is sent only once.
-    job = AerSimulator().run(circuits, shots=1, memory=True, seed_simulator=rng.randrange(2**31))
+    simulator = AerSimulator(noise_model=channel_noise(noise_rate)) if noise_rate else AerSimulator()
+    job = simulator.run(circuits, shots=1, memory=True, seed_simulator=rng.randrange(2**31))
     result = job.result()
 
     rows = []
@@ -84,8 +105,9 @@ def qber(rows):
 
 if __name__ == "__main__":
     eve_rate = float(sys.argv[1]) / 100 if len(sys.argv) > 1 else 0
-    rows = run_bb84(16, eve_rate)
-    print(f"Eve intercepts {eve_rate:.0%}")
+    noise_rate = float(sys.argv[2]) / 100 if len(sys.argv) > 2 else 0
+    rows = run_bb84(16, eve_rate, noise_rate)
+    print(f"Eve intercepts {eve_rate:.0%}, noise causes {noise_rate:.0%} errors")
     print("Alice bit | Alice basis | Eve basis | Eve bit | Bob basis | Bob bit | Result")
     for row in rows:
         eve_bit = "-" if row["eve_bit"] is None else row["eve_bit"]

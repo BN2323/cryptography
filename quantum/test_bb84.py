@@ -59,3 +59,28 @@ def test_eve_reads_the_right_bit_when_her_basis_matches():
 def test_impossible_eve_rate_is_rejected(eve_rate):
     with pytest.raises(ValueError):
         run_bb84(10, eve_rate)
+
+
+@pytest.mark.parametrize("noise_rate", [0.02, 0.05, 0.08])
+def test_noise_alone_gives_the_chosen_error_rate(noise_rate):
+    kept = sift(run_bb84(20_000, noise_rate=noise_rate, seed=7))
+    assert qber(kept) == pytest.approx(noise_rate, abs=0.01)
+
+
+@pytest.mark.parametrize("basis", ["Z", "X"])
+def test_noise_affects_both_bases_equally(basis):
+    kept = sift(run_bb84(20_000, noise_rate=0.08, seed=7))
+    assert qber([row for row in kept if row["bob_basis"] == basis]) == pytest.approx(0.08, abs=0.015)
+
+
+def test_eve_and_noise_together_match_the_formula():
+    eve_rate, noise_rate = 1, 0.05
+    expected = noise_rate + (1 - 2 * noise_rate) * eve_rate / 4
+    kept = sift(run_bb84(20_000, eve_rate, noise_rate, seed=7))
+    assert qber(kept) == pytest.approx(expected, abs=0.02)
+
+
+@pytest.mark.parametrize("noise_rate", [-0.1, 0.6])
+def test_impossible_noise_rate_is_rejected(noise_rate):
+    with pytest.raises(ValueError):
+        run_bb84(10, noise_rate=noise_rate)
