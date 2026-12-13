@@ -4,10 +4,10 @@ from qiskit_aer import AerSimulator
 from bb84 import build_circuit, qber, run_bb84, sift
 
 
-def count_ones(bit, alice_basis, bob_basis, shots=2000):
-    circuit = build_circuit(bit, alice_basis, bob_basis)
+def count_ones(bit, alice_basis, bob_basis, eve_basis=None, shots=2000):
+    circuit = build_circuit(bit, alice_basis, bob_basis, eve_basis)
     counts = AerSimulator().run(circuit, shots=shots, seed_simulator=1).result().get_counts()
-    return counts.get("1", 0) / shots
+    return sum(n for key, n in counts.items() if key[-1] == "1") / shots  # last character is Bob
 
 
 @pytest.mark.parametrize("bit", [0, 1])
@@ -34,3 +34,28 @@ def test_full_run_without_eve_or_noise():
 
 def test_same_seed_repeats_the_run():
     assert run_bb84(50, seed=3) == run_bb84(50, seed=3)
+
+
+@pytest.mark.parametrize("bit", [0, 1])
+@pytest.mark.parametrize("basis, other", [("Z", "X"), ("X", "Z")])
+def test_eve_only_causes_errors_when_she_guesses_wrong(bit, basis, other):
+    assert count_ones(bit, basis, basis, eve_basis=basis) == bit
+    assert count_ones(bit, basis, basis, eve_basis=other) == pytest.approx(0.5, abs=0.05)
+
+
+@pytest.mark.parametrize("eve_rate", [0.1, 0.2, 0.4, 0.6, 0.8, 1.0])
+def test_error_rate_matches_the_course_table(eve_rate):
+    kept = sift(run_bb84(10_000, eve_rate, seed=7))
+    assert qber(kept) == pytest.approx(eve_rate / 4, abs=0.02)
+
+
+def test_eve_reads_the_right_bit_when_her_basis_matches():
+    rows = run_bb84(2000, eve_rate=1, seed=7)
+    same = [row for row in rows if row["eve_basis"] == row["alice_basis"]]
+    assert same and all(row["eve_bit"] == row["alice_bit"] for row in same)
+
+
+@pytest.mark.parametrize("eve_rate", [-0.1, 1.5])
+def test_impossible_eve_rate_is_rejected(eve_rate):
+    with pytest.raises(ValueError):
+        run_bb84(10, eve_rate)

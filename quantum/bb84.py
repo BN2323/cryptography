@@ -1,21 +1,32 @@
-"""BB84 step 1: Alice sends qubits to Bob. No Eve and no noise yet."""
+"""BB84: Alice sends qubits to Bob, and Eve may intercept some of them. No noise yet."""
 
 import random
+import sys
 
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
 
-def build_circuit(bit, alice_basis, bob_basis):
-    """Build the circuit for one BB84 qubit."""
-    circuit = QuantumCircuit(1, 1)
+def build_circuit(bit, alice_basis, bob_basis, eve_basis=None):
+    """Build the circuit for one BB84 qubit. Use eve_basis=None when Eve leaves it alone."""
+    circuit = QuantumCircuit(1, 2)  # classical bit 0 is Bob's result, bit 1 is Eve's
 
     # Alice: X sets the bit to 1, then H moves it into the X basis.
     if bit == 1:
         circuit.x(0)
     if alice_basis == "X":
         circuit.h(0)
-    circuit.barrier()  # the qubit travels to Bob
+    circuit.barrier()
+
+    # Eve: measuring collapses the qubit to her result. The second H puts it
+    # back in her basis, so Bob receives the state she saw, not Alice's.
+    if eve_basis is not None:
+        if eve_basis == "X":
+            circuit.h(0)
+        circuit.measure(0, 1)
+        if eve_basis == "X":
+            circuit.h(0)
+        circuit.barrier()
 
     # Bob: Qiskit measures in Z, so H comes first to measure in X.
     if bob_basis == "X":
@@ -24,28 +35,39 @@ def build_circuit(bit, alice_basis, bob_basis):
     return circuit
 
 
-def run_bb84(count, seed=None):
-    """Send `count` qubits and return one row per qubit."""
+def run_bb84(count, eve_rate=0.0, seed=None):
+    """Send `count` qubits and return one row per qubit.
+
+    eve_rate is the chance that Eve intercepts each qubit, from 0 to 1.
+    """
+    if not 0 <= eve_rate <= 1:
+        raise ValueError("eve_rate must be between 0 and 1")
     rng = random.Random(seed)
     alice_bits = [rng.randrange(2) for _ in range(count)]
     alice_bases = [rng.choice("ZX") for _ in range(count)]
     bob_bases = [rng.choice("ZX") for _ in range(count)]
+    # Eve does not know Alice's basis, so she has to guess too.
+    eve_bases = [rng.choice("ZX") if rng.random() < eve_rate else None for _ in range(count)]
 
-    circuits = [build_circuit(*choice) for choice in zip(alice_bits, alice_bases, bob_bases)]
-    # One shot each: a real qubit can only be measured once.
+    choices = zip(alice_bits, alice_bases, bob_bases, eve_bases)
+    circuits = [build_circuit(*choice) for choice in choices]
+    # One shot each: every qubit is sent only once.
     job = AerSimulator().run(circuits, shots=1, memory=True, seed_simulator=rng.randrange(2**31))
     result = job.result()
 
-    return [
-        {
+    rows = []
+    for i in range(count):
+        eve_bit, bob_bit = result.get_memory(i)[0]  # Qiskit prints the last bit first
+        rows.append({
             "alice_bit": alice_bits[i],
             "alice_basis": alice_bases[i],
+            "eve_basis": eve_bases[i],
+            "eve_bit": int(eve_bit) if eve_bases[i] else None,
             "bob_basis": bob_bases[i],
-            "bob_bit": int(result.get_memory(i)[0]),
+            "bob_bit": int(bob_bit),
             "kept": alice_bases[i] == bob_bases[i],
-        }
-        for i in range(count)
-    ]
+        })
+    return rows
 
 
 def sift(rows):
@@ -61,11 +83,17 @@ def qber(rows):
 
 
 if __name__ == "__main__":
-    rows = run_bb84(16)
-    print("Alice bit | Alice basis | Bob basis | Bob bit | Keep?")
+    eve_rate = float(sys.argv[1]) / 100 if len(sys.argv) > 1 else 0
+    rows = run_bb84(16, eve_rate)
+    print(f"Eve intercepts {eve_rate:.0%}")
+    print("Alice bit | Alice basis | Eve basis | Eve bit | Bob basis | Bob bit | Result")
     for row in rows:
-        print(f"{row['alice_bit']:^9} | {row['alice_basis']:^11} | {row['bob_basis']:^9} | "
-              f"{row['bob_bit']:^7} | {'yes' if row['kept'] else '-'}")
+        eve_bit = "-" if row["eve_bit"] is None else row["eve_bit"]
+        status = "discard"
+        if row["kept"]:
+            status = "keep" if row["alice_bit"] == row["bob_bit"] else "keep, ERROR"
+        print(f"{row['alice_bit']:^9} | {row['alice_basis']:^11} | {row['eve_basis'] or '-':^9} | "
+              f"{eve_bit:^7} | {row['bob_basis']:^9} | {row['bob_bit']:^7} | {status}")
     kept = sift(rows)
     print(f"\nKept {len(kept)} of {len(rows)} qubits")
     print("Alice key:", "".join(str(row["alice_bit"]) for row in kept))
