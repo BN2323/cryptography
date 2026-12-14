@@ -1,0 +1,34 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from server import app
+
+client = TestClient(app)
+
+
+def test_health():
+    assert client.get("/api/health").json() == {"status": "ok"}
+
+
+def test_run_returns_one_row_per_qubit():
+    response = client.post("/api/bb84", json={"qubits": 300, "eve_percent": 0, "noise_percent": 0})
+    body = response.json()
+    assert response.status_code == 200
+    assert len(body["rows"]) == 300
+    assert body["kept"] == sum(row["kept"] for row in body["rows"])
+    assert body["true_qber"] == 0
+
+
+def test_percentages_reach_the_simulator():
+    body = client.post("/api/bb84", json={"qubits": 4000, "eve_percent": 100}).json()
+    assert all(row["eve_basis"] for row in body["rows"])
+    assert body["true_qber"] == pytest.approx(0.25, abs=0.05)
+    noisy = client.post("/api/bb84", json={"qubits": 4000, "noise_percent": 8}).json()
+    assert noisy["true_qber"] == pytest.approx(0.08, abs=0.03)
+
+
+@pytest.mark.parametrize("settings", [
+    {"qubits": 0}, {"qubits": 100_000}, {"eve_percent": 101}, {"noise_percent": -1}, {"noise_percent": 51},
+])
+def test_bad_settings_are_rejected(settings):
+    assert client.post("/api/bb84", json=settings).status_code == 422
