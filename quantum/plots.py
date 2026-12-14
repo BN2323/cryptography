@@ -22,9 +22,10 @@ plt.rcParams.update({
 
 
 def save(figure, name):
-    path = RESULTS.parent / name
-    figure.savefig(path, dpi=200, facecolor="white")
-    print("Saved", path)
+    website = RESULTS.parent.parent / "web" / "public" / "results"
+    for folder in (RESULTS.parent, website):
+        figure.savefig(folder / name, dpi=200, facecolor="white")
+        print("Saved", folder / name)
 
 
 def plot_error_rate(results):

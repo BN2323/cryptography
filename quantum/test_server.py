@@ -32,3 +32,11 @@ def test_percentages_reach_the_simulator():
 ])
 def test_bad_settings_are_rejected(settings):
     assert client.post("/api/bb84", json=settings).status_code == 422
+
+
+def test_circuit_drawing_shows_eves_measurement():
+    qubit = {"alice_bit": 1, "alice_basis": "X", "bob_basis": "X"}
+    without_eve = client.post("/api/circuit", json=qubit).json()["drawing"]
+    with_eve = client.post("/api/circuit", json={**qubit, "eve_basis": "Z"}).json()["drawing"]
+    assert without_eve.count("M") == 1
+    assert with_eve.count("M") == 2
