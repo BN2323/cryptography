@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Choice } from "@/components/controls";
 import { drawCircuit, type Row } from "@/lib/api";
 
 const VISIBLE = 12;
@@ -36,16 +37,9 @@ export function QubitTable({ rows }: { rows: Row[] }) {
 
   return (
     <section className="sheet grid gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2>Look at single qubits</h2>
-          <p className="text-ink-soft">Select a qubit to see the circuit Qiskit ran for it.</p>
-        </div>
-        <label className="flex items-center gap-2">Show
-          <select className="input" value={filter} onChange={event => setFilter(event.target.value as keyof typeof filters)}>
-            {Object.entries(filters).map(([name, { label }]) => <option key={name} value={name}>{label}</option>)}
-          </select>
-        </label>
+      <div>
+        <h2>Look at single qubits</h2>
+        <p className="text-ink-soft">Select a qubit in the table to see the circuit Qiskit ran for it.</p>
       </div>
 
       <div className="grid gap-2">
@@ -53,6 +47,9 @@ export function QubitTable({ rows }: { rows: Row[] }) {
         <pre className="min-h-32 overflow-x-auto bg-paper p-5 [font-family:Consolas,monospace] leading-tight" tabIndex={0}>{drawing || "Drawing…"}</pre>
         <p className="text-sm text-ink-soft">X sets the bit to 1. H switches to the X basis. M measures: c_0 is Bob&apos;s result and c_1 is Eve&apos;s. I is the channel, where noise happens.</p>
       </div>
+
+      <Choice label="Show" value={filter} onChange={setFilter}
+        options={Object.entries(filters).map(([name, { label }]) => ({ value: name as keyof typeof filters, label }))} />
 
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Qubits">
         <table className="w-full text-left">

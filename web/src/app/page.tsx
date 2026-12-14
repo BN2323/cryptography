@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Channel } from "@/components/channel";
+import { Choice, Slider } from "@/components/controls";
 import { BitFunnel, KeyStory } from "@/components/key-story";
 import { Postmark } from "@/components/postmark";
 import { QubitTable } from "@/components/qubit-table";
@@ -13,15 +14,6 @@ import { KEY_LENGTH, makeSafeKey } from "@/lib/safe-key";
 const SAMPLE_SIZE = 200;
 const percent = (value: number) => `${(100 * value).toFixed(1)}%`;
 const random = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
-
-function Slider({ label, value, max, onChange }: { label: string; value: number; max: number; onChange: (value: number) => void }) {
-  return (
-    <label className="grid gap-2">
-      <span className="flex justify-between"><span>{label}</span><strong className="font-mono text-xl">{value}%</strong></span>
-      <input type="range" min={0} max={max} value={value} onChange={event => onChange(event.target.valueAsNumber)} className="accent-mail-blue" />
-    </label>
-  );
-}
 
 export default function RunPage() {
   const { run, setRun } = useSession();
@@ -58,20 +50,13 @@ export default function RunPage() {
 
       <div className="sheet grid gap-8">
         <Channel eve={eve} noise={noise} busy={busy} />
-        <form onSubmit={start} className="grid items-end gap-x-10 gap-y-6 md:grid-cols-2">
-          <Slider label="Qubits Eve intercepts" value={eve} max={100} onChange={setEve} />
-          <Slider label="Errors from channel noise" value={noise} max={12} onChange={setNoise} />
-          <label className="grid gap-2">Qubits Alice sends
-            <select className="input" value={qubits} onChange={event => setQubits(Number(event.target.value))}>
-              {[512, 1024, 2048, 4096, 8192].map(count => <option key={count} value={count}>{count.toLocaleString("en-US")}</option>)}
-            </select>
-          </label>
-          <label className="grid gap-2">Abort when the error rate is above
-            <select className="input" value={cutoff} onChange={event => setCutoff(Number(event.target.value))}>
-              <option value={0.11}>11% (no safe key is left)</option>
-              <option value={0.08}>8% (stricter)</option>
-            </select>
-          </label>
+        <form onSubmit={start} className="grid items-start gap-x-10 gap-y-7 md:grid-cols-2">
+          <Slider label="Qubits Eve intercepts" value={eve} max={100} color="red" onChange={setEve} />
+          <Slider label="Errors from channel noise" value={noise} max={12} color="blue" onChange={setNoise} />
+          <Choice label="Qubits Alice sends" value={qubits} onChange={setQubits}
+            options={[512, 1024, 2048, 4096, 8192].map(count => ({ value: count, label: count.toLocaleString("en-US") }))} />
+          <Choice label="Abort when the error rate is above" value={cutoff} onChange={setCutoff}
+            options={[{ value: 0.11, label: "11%, no safe key is left" }, { value: 0.08, label: "8%, stricter" }]} />
           <div><button className="button" disabled={busy}>{busy ? "Running in Qiskit…" : "Run BB84"}</button></div>
         </form>
       </div>
