@@ -12,13 +12,14 @@ const pages = [
 export function Nav() {
   const path = usePathname();
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3">
-        <span className="text-lg font-semibold">Quantum Courier</span>
-        <nav className="flex flex-wrap gap-1">
+    <header className="relative bg-white">
+      <div className="airmail h-2.5" aria-hidden="true" />
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-1 px-5 py-3">
+        <span className="font-mono text-xl font-bold">Quantum Courier</span>
+        <nav className="-mx-2 flex flex-wrap">
           {pages.map(({ href, label }) => (
             <Link key={href} href={href} aria-current={path === href ? "page" : undefined}
-              className="rounded-md px-3 py-2 text-slate-600 hover:bg-slate-100 aria-[current=page]:bg-blue-50 aria-[current=page]:font-medium aria-[current=page]:text-blue-800">
+              className="border-b-3 border-transparent px-2 py-2 hover:border-ink/30 aria-[current=page]:border-mail-red aria-[current=page]:font-bold sm:px-3">
               {label}
             </Link>
           ))}

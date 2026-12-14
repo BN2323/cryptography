@@ -37,7 +37,19 @@ test("cascade fixes the errors", () => {
     // No method can fix errors by revealing less than this on average (Shannon limit).
     assert.ok(result.revealed > 2000 * entropy(result.corrected / 2000) * 0.95);
   }
-  assert.ok(matches >= 47, `${matches} of 50 matched`);
+  assert.ok(matches >= 49, `${matches} of 50 matched`);
+});
+
+test("the cascade example ends on a bit that was really wrong", () => {
+  const random = seeded(84);
+  const { alice, bob } = noisyBits(500, 0.05, random);
+  const { example } = cascade(alice, bob, 0.05, random);
+  assert.ok(example);
+  assert.notEqual(example.alice[example.found], example.bob[example.found]);
+  for (const { start, middle, leftDiffers } of example.steps) {
+    const errors: number = example.alice.slice(start, middle).filter((bit, i) => bit !== example.bob[start + i]).length;
+    assert.equal(errors % 2 === 1, leftDiffers);
+  }
 });
 
 test("a clean exchange gives both sides the same 256-bit key", () => {
@@ -57,7 +69,7 @@ test("cascade still works when the sample misses a small error rate", () => {
     const { alice, bob } = noisyBits(2000, 0.01, random);
     if (makeSafeKey(alice, bob, { sampleSize: 200, cutoff: 0.11 }, random).status === "mismatch") mismatches++;
   }
-  assert.ok(mismatches <= 5, `${mismatches} of 100 runs did not match`);
+  assert.ok(mismatches <= 1, `${mismatches} of 100 runs did not match`);
 });
 
 test("too many errors or too few bits never give a key", () => {

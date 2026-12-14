@@ -18,9 +18,9 @@ export default function MessagePage() {
     return (
       <>
         <h1>Send a message</h1>
-        <section className="notice bad grid gap-2">
+        <section className="letter grid gap-2 text-lg">
           <h2>No safe key, so no message</h2>
-          <p>{run ? "The last run did not make a safe key." : "Alice and Bob have not made a key yet."} <Link href="/" className="font-medium underline">Run BB84</Link></p>
+          <p>{run ? "The last run did not make a safe key." : "Alice and Bob have not made a key yet."} <Link href="/" className="link">Run BB84</Link></p>
         </section>
       </>
     );
@@ -41,26 +41,26 @@ export default function MessagePage() {
     <>
       <div className="grid gap-2">
         <h1>Send a message</h1>
-        <p className="max-w-2xl text-slate-600">Alice and Bob both have the key from the last BB84 run. The key itself is never sent.</p>
+        <p className="max-w-2xl text-lg">Alice and Bob both have the key from the last BB84 run. The key itself is never sent.</p>
       </div>
-      <form onSubmit={send} className="panel grid gap-4">
+      <form onSubmit={send} className="letter grid gap-5">
         <h2>1. Alice locks the message</h2>
         <label className="grid gap-2">Message
-          <textarea required maxLength={500} rows={3} className="input" value={text} onChange={event => { setText(event.target.value); setPacket(null); setOpened(null); }} />
+          <textarea required maxLength={500} rows={3} className="input font-mono text-xl" value={text} onChange={event => { setText(event.target.value); setPacket(null); setOpened(null); }} />
         </label>
         <div><button className="button">Encrypt and send</button></div>
       </form>
       {packet && <>
-        <section className="panel grid gap-3">
+        <section className="sheet grid gap-4">
           <h2>2. What Eve sees on the way</h2>
-          <p className="max-h-40 overflow-y-auto rounded-md bg-slate-100 p-4 font-mono text-sm break-words">{toHex(packet.ciphertext)}</p>
-          <p className="text-slate-600">Locked with AES-256. Without the key, Eve cannot read it.</p>
+          <p className="max-h-40 overflow-y-auto bg-paper p-5 font-mono break-words">{toHex(packet.ciphertext)}</p>
+          <p>Locked with AES-256. Without the key, Eve cannot read it.</p>
         </section>
-        <section className="panel grid gap-4">
+        <section className="letter grid gap-5">
           <h2>3. Bob opens it with his key</h2>
           {opened === null
             ? <div><button type="button" className="button" onClick={open}>Decrypt</button></div>
-            : <p className="notice good break-words whitespace-pre-wrap" role="status">{opened}</p>}
+            : <p className="border-l-4 border-mail-blue pl-4 font-mono text-2xl break-words whitespace-pre-wrap" role="status">{opened}</p>}
         </section>
       </>}
     </>

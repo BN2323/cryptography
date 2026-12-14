@@ -30,16 +30,16 @@ export default function ResultsPage() {
     <>
       <div className="grid gap-2">
         <h1>Results</h1>
-        <p className="max-w-2xl text-slate-600">We ran these experiments before the demo, using the same Qiskit code as the Run BB84 page.</p>
+        <p className="max-w-2xl text-lg">We ran these experiments before the demo, using the same Qiskit code as the Run BB84 page.</p>
       </div>
       {graphs.map(({ title, file, width, height, alt, shows, meaning }) => (
-        <section key={file} className="panel grid gap-4">
+        <section key={file} className="sheet grid gap-5">
           <h2>{title}</h2>
           <Image src={`/results/${file}`} width={width} height={height} alt={alt} unoptimized className="h-auto w-full max-w-3xl" />
-          <p className="max-w-2xl text-slate-600">{shows}</p>
+          <p className="max-w-2xl text-ink-soft">{shows}</p>
           {meaning
             ? <p className="max-w-2xl"><strong>What it means: </strong>{meaning}</p>
-            : <p className="w-fit rounded-md bg-amber-100 px-3 py-2 text-amber-950">To do: the team explains this graph here.</p>}
+            : <p className="w-fit border-2 border-dashed border-mail-red px-4 py-2 font-medium text-mail-red">To do: the team explains this graph here.</p>}
         </section>
       ))}
     </>

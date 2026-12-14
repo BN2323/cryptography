@@ -47,13 +47,14 @@ export function makeSafeKey(
   const summary = {
     sampleErrorRate, errorRate, corrected: fixed.corrected,
     revealed: fixed.revealed, bitsBefore: aliceBits.length, safeLength,
+    cascadeExample: fixed.example,
   };
   if (safeLength < KEY_LENGTH) return { status: "too short", ...summary } as const;
 
   // 4. Toeplitz: shorten both strings to the final key.
   const seed = Array.from({ length: aliceBits.length + KEY_LENGTH - 1 }, () => (random() < 0.5 ? 1 : 0) as Bit);
   return {
-    status: "ready", ...summary,
+    status: "ready", ...summary, secretBits: aliceBits, seed,
     aliceKey: toeplitz(aliceBits, seed, KEY_LENGTH),
     bobKey: toeplitz(fixed.bob, seed, KEY_LENGTH),
   } as const;
