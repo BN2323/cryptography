@@ -1,0 +1,110 @@
+{
+  "qubits": 4000,
+  "sample_size": 200,
+  "points": [
+    {
+      "noise_rate": 0,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0,
+      "formula": 1,
+      "measured": 0.9728826064997336
+    },
+    {
+      "noise_rate": 0.01,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.010038019669617634,
+      "formula": 0.8384137282081776,
+      "measured": 0.8214226719458715
+    },
+    {
+      "noise_rate": 0.02,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.020493672613430252,
+      "formula": 0.7171189149163586,
+      "measured": 0.6885031857513384
+    },
+    {
+      "noise_rate": 0.03,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.02972088293197172,
+      "formula": 0.6112162843368476,
+      "measured": 0.5857994589789633
+    },
+    {
+      "noise_rate": 0.04,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.040961203657431125,
+      "formula": 0.5154156218351704,
+      "measured": 0.46589691047525045
+    },
+    {
+      "noise_rate": 0.05,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.049211177647186445,
+      "formula": 0.4272060857680875,
+      "measured": 0.3818632574139048
+    },
+    {
+      "noise_rate": 0.06,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.05817087122629035,
+      "formula": 0.34511016169104747,
+      "measured": 0.2960039269759759
+    },
+    {
+      "noise_rate": 0.07,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.07092750493798079,
+      "formula": 0.26815269819955334,
+      "measured": 0.19274008073765586
+    },
+    {
+      "noise_rate": 0.08,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.08019759061084461,
+      "formula": 0.19564161959545445,
+      "measured": 0.10756491976556118
+    },
+    {
+      "noise_rate": 0.09,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.08987809490894613,
+      "formula": 0.12706036587179426,
+      "measured": 0.04606130581443778
+    },
+    {
+      "noise_rate": 0.1,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.1000079776510662,
+      "formula": 0.06200881282143755,
+      "measured": 0.0038884165956199817
+    },
+    {
+      "noise_rate": 0.11,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.11217853134818559,
+      "formula": 0.0001680836709440081,
+      "measured": 0
+    },
+    {
+      "noise_rate": 0.12,
+      "runs": 20,
+      "cascade_failed": 0,
+      "error_rate": 0.11493982703931678,
+      "formula": -0.05872173057472874,
+      "measured": 0
+    }
+  ]
+}

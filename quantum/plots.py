@@ -1,4 +1,4 @@
-"""Draw the report graphs from ../results/experiments.json."""
+"""Draw the report graphs from the JSON files in ../results."""
 
 import json
 
@@ -64,7 +64,26 @@ def plot_aborts(results):
     save(figure, "graph2_aborts.png")
 
 
+def plot_safe_key(results):
+    points = results["points"]
+    noise = [100 * p["noise_rate"] for p in points]
+    figure, axis = plt.subplots(figsize=(8, 5), layout="constrained")
+    axis.plot(noise, [max(0, 100 * p["formula"]) for p in points], color=COLORS[0], linewidth=2,
+              label="Ideal limit, 1 − 2h(Q)")
+    axis.plot([100 * p["error_rate"] for p in points], [100 * p["measured"] for p in points], color=COLORS[1], marker=MARKERS[1],
+              linewidth=2, markersize=8, markeredgecolor="white", clip_on=False, zorder=3,
+              label="Our result with Cascade")
+    axis.axvline(11, color=MUTED, linewidth=1.2, linestyle="--")
+    axis.text(10.85, 98, "11% cutoff", ha="right", color=MUTED)
+    axis.set(xlabel="Error rate, QBER (%)", ylabel="Bits that can become safe key (%)",
+             xlim=(-0.2, 12.2), ylim=(0, 105))
+    axis.set_title("Safe key left as errors increase", loc="left", fontweight="bold")
+    axis.legend(loc="lower left")
+    save(figure, "graph3_safe_key.png")
+
+
 if __name__ == "__main__":
     data = json.loads(RESULTS.read_text(encoding="utf-8"))
     plot_error_rate(data)
     plot_aborts(data)
+    plot_safe_key(json.loads((RESULTS.parent / "safe_key.json").read_text(encoding="utf-8")))

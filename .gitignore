@@ -5,3 +5,4 @@ node_modules/
 .next/
 out/
 .env*
+results/sifted_bits.json
