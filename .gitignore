@@ -8,3 +8,7 @@ out/
 results/sifted_bits.json
 next-env.d.ts
 *.tsbuildinfo
+
+# Written by next dev for AI coding agents
+web/AGENTS.md
+web/CLAUDE.md
