@@ -45,6 +45,14 @@ npm test
 npm run typecheck
 ```
 
+The end-to-end test runs the whole demo in Chrome: a safe key, a message, an abort, a key that is too short and a circuit drawing. Start the backend and the website first, then in `web`:
+
+```powershell
+npm run e2e
+```
+
+To test a website on another port, set `E2E_SITE` for the test and `ALLOWED_ORIGINS` for the backend, for example `http://localhost:3100`.
+
 ## Repeat the experiments
 
 Run these in order, from this folder. The first one takes about 8 minutes.
