@@ -64,4 +64,4 @@ node ..\web\scripts\key-experiment.ts
 - The safe key formula is for very long keys. A real system removes more bits when the key is short.
 - Alice and Bob run on one computer, and their public messages are not authenticated.
 
-AI assistance is recorded in [AI_USAGE.md](AI_USAGE.md).
+Who explains which part: [docs/TEAM.md](docs/TEAM.md). AI assistance is recorded in [AI_USAGE.md](AI_USAGE.md).
