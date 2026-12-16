@@ -1,5 +1,6 @@
 """Backend for the website: run BB84 in Qiskit with the settings the user chose."""
 
+import os
 from typing import Literal
 
 from fastapi import FastAPI
@@ -10,9 +11,11 @@ from bb84 import build_circuit, qber, run_bb84, sift
 
 app = FastAPI(title="Quantum Courier")
 # Only our own website, running on this laptop, may call the backend from a browser.
+# ALLOWED_ORIGINS can list other addresses, for example when tests run the website on another port.
+ORIGINS = os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=ORIGINS,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )

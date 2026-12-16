@@ -48,3 +48,10 @@ def test_circuit_drawing_shows_eves_measurement():
 def test_impossible_qubits_are_rejected(change):
     qubit = {"alice_bit": 0, "alice_basis": "Z", "bob_basis": "Z"}
     assert client.post("/api/circuit", json={**qubit, **change}).status_code == 422
+
+
+def test_only_our_website_may_call_from_a_browser():
+    ours = client.options("/api/bb84", headers={"Origin": "http://localhost:3000", "Access-Control-Request-Method": "POST"})
+    other = client.options("/api/bb84", headers={"Origin": "http://evil.example", "Access-Control-Request-Method": "POST"})
+    assert ours.headers.get("access-control-allow-origin") == "http://localhost:3000"
+    assert "access-control-allow-origin" not in other.headers
