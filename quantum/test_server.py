@@ -40,3 +40,11 @@ def test_circuit_drawing_shows_eves_measurement():
     with_eve = client.post("/api/circuit", json={**qubit, "eve_basis": "Z"}).json()["drawing"]
     assert without_eve.count("M") == 1
     assert with_eve.count("M") == 2
+
+
+@pytest.mark.parametrize("change", [
+    {"alice_bit": 2}, {"alice_basis": "Y"}, {"bob_basis": "z"}, {"eve_basis": "H"},
+])
+def test_impossible_qubits_are_rejected(change):
+    qubit = {"alice_bit": 0, "alice_basis": "Z", "bob_basis": "Z"}
+    assert client.post("/api/circuit", json={**qubit, **change}).status_code == 422
