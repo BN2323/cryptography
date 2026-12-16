@@ -14,3 +14,4 @@
 | 2026-12-14 | Website redesign, photon animation, "How the key was made" section, extra Cascade passes | Claude Code chose the airmail design, wrote the code, and fixed a Cascade failure that hit about 1 run in 20 at 2% noise | Asked for a less generic design, a background animation, and visible Cascade and Toeplitz steps |
 | 2026-12-14 | `web/src/components/controls.tsx` | Claude Code wrote the custom sliders and option buttons | Noticed the default controls did not match the design |
 | 2026-12-16 | `docs/TEAM.md`, team architecture diagram | Claude Code suggested how to split the code and wrote the guide and diagram | Tha Bunnaroth asked for one part per teammate and gave the team list |
+| 2026-12-16 | Backend tests, `ALLOWED_ORIGINS`, end-to-end test, team swap | Claude Code wrote the tests and the setting, and updated the team guide and diagram | Tha Bunnaroth swapped Try Bunheng and Son Nevaly, and chose to own the whole system and the end-to-end test |

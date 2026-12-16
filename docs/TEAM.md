@@ -21,16 +21,18 @@ The order follows one qubit from Alice to the encrypted message.
 | 1 | Tha Bunnaroth | The problem, our question, the architecture | 2 min |
 | 2 | Sout Panhavon | One qubit as a Qiskit circuit | 2 min |
 | 3 | Sorn Leang | Running BB84 and keeping the matching bases | 2 min |
-| 4 | Try Bunheng | Eve and noise, graphs 1 and 2 | 3 min |
-| 5 | Son Nevaly | Cascade, Toeplitz, graph 3 | 3 min |
+| 4 | Son Nevaly | Eve and noise, graphs 1 and 2 | 3 min |
+| 5 | Try Bunheng | Cascade, Toeplitz, graph 3 | 3 min |
 | 6 | Ki Arifin | Live demo and the encrypted message | 3 min |
 | 7 | Tha Bunnaroth | Conclusion and limits | 1 min |
 
 ---
 
-## 1. Tha Bunnaroth, team leader: backend and integration
+## 1. Tha Bunnaroth, team leader: the whole system
 
-**Files:** `quantum/server.py`, `quantum/test_server.py`, `web/src/lib/api.ts`, `README.md`, `docs/diagrams/`
+The hardest part to explain: you need to know how every other part connects, and you answer any question the others cannot.
+
+**Files:** `quantum/server.py`, `quantum/test_server.py`, `web/src/lib/api.ts`, `web/e2e/demo.test.ts`, `README.md`, `docs/diagrams/`
 
 **What it does:** The website sends the settings to FastAPI. FastAPI runs BB84 in Qiskit and sends every bit and basis back as JSON. A second endpoint draws the circuit of one qubit.
 
@@ -40,19 +42,22 @@ The order follows one qubit from Alice to the encrypted message.
 - Why there is a backend: Qiskit runs in Python, and the browser cannot run Python. The backend stands in for the quantum equipment, not for Alice or Bob.
 - Why Cascade and Toeplitz run in the browser: they are classical steps, and the code was already written and tested in TypeScript.
 - Why the server knowing every bit is fine for a demo, but not for a real system.
+- The whole run, start to finish: slider, FastAPI, Qiskit circuits, sifting, sample, Cascade, Toeplitz, AES message.
+- What the end-to-end test checks, and why the unit tests are not enough on their own.
 
-**Try it:** Start the backend, open http://localhost:8000/docs, and run `/api/bb84` with 20 qubits.
+**Try it:** Start the backend, open http://localhost:8000/docs, and run `/api/bb84` with 20 qubits. Then start the website and run `npm run e2e` in `web`.
 
 **Practice questions:**
 - What happens if someone sends `qubits: 100000`?
 - What is CORS, and why do we allow only `localhost:3000`?
 - Could we do this without a backend?
+- What does the end-to-end test catch that the other tests do not?
 
 ---
 
 ## 2. Sout Panhavon: the qubit circuit
 
-**Files:** `quantum/bb84.py`, the function `build_circuit` (the Eve part belongs to Try Bunheng)
+**Files:** `quantum/bb84.py`, the function `build_circuit` (the Eve part belongs to Son Nevaly)
 
 **What it does:** Builds one circuit per qubit. Alice uses X to make bit 1, and H to move it into the X basis. Bob uses H before measuring when he picks the X basis, because Qiskit only measures in Z.
 
@@ -92,7 +97,7 @@ The order follows one qubit from Alice to the encrypted message.
 
 ---
 
-## 4. Try Bunheng: Eve, noise, graphs 1 and 2
+## 4. Son Nevaly: Eve, noise, graphs 1 and 2
 
 **Files:** `quantum/bb84.py`, the Eve part of `build_circuit` and `channel_noise`; `quantum/compare_eve.py`, `quantum/compare_noise.py`, `quantum/experiments.py`, `quantum/plots.py`
 
@@ -116,7 +121,7 @@ The order follows one qubit from Alice to the encrypted message.
 
 ---
 
-## 5. Son Nevaly: Cascade, Toeplitz, graph 3
+## 5. Try Bunheng: Cascade, Toeplitz, graph 3
 
 **Files:** `web/src/lib/cascade.ts`, `web/src/lib/safe-key.ts`, `web/src/lib/safe-key.test.ts`, `web/src/components/key-story.tsx`, `quantum/export_keys.py`, `web/scripts/key-experiment.ts`
 
