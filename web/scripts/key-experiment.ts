@@ -1,3 +1,5 @@
+// STUDY COPY for Try Bunheng. Read it, do not commit it. The real file is cryptography/web/scripts/key-experiment.ts
+
 // Measure how much safe key is left, using sifted bits from quantum/export_keys.py.
 import { readFileSync, writeFileSync } from "node:fs";
 import type { Bit } from "../src/lib/cascade.ts";
