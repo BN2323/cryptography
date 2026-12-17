@@ -1,0 +1,70 @@
+/* STUDY COPY for Ki Arifin. Read it, do not commit it. The real file is cryptography/web/src/app/globals.css */
+
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/courier-prime/400.css";
+@import "@fontsource/courier-prime/700.css";
+
+@theme {
+  --font-sans: "Archivo Variable", "Segoe UI", "Leelawadee UI", sans-serif;
+  --font-mono: "Courier Prime", Consolas, monospace;
+  --color-paper: #e4ebf1;
+  --color-ink: #14213d;
+  --color-ink-soft: #4a5670;
+  --color-mail-blue: #1f4fa3;
+  --color-mail-red: #c92a3a;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply bg-paper text-ink; }
+  h1 { font-stretch: 118%; @apply text-4xl leading-[1.02] font-extrabold tracking-tight text-balance sm:text-6xl; }
+  h2 { font-stretch: 112%; @apply text-2xl font-bold; }
+  h3 { @apply text-lg font-bold; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-mail-red; }
+}
+
+@layer components {
+  .airmail {
+    background: repeating-linear-gradient(-55deg, var(--color-mail-red) 0 18px, white 18px 32px, var(--color-mail-blue) 32px 50px, white 50px 64px);
+  }
+  .sheet { @apply min-w-0 bg-white p-6 shadow-[0_1px_0_#b9c5d1] sm:p-8; }
+  .letter {
+    @apply bg-white bg-clip-padding p-6 sm:p-8;
+    border: 12px solid;
+    border-image: repeating-linear-gradient(-55deg, var(--color-mail-red) 0 18px, white 18px 32px, var(--color-mail-blue) 32px 50px, white 50px 64px) 12;
+  }
+  .button { @apply cursor-pointer bg-ink px-7 py-3.5 font-bold text-white transition-colors hover:bg-mail-blue disabled:cursor-default disabled:bg-ink-soft; }
+  .input { @apply w-full border-0 border-b-2 border-ink bg-paper px-3 py-2.5; }
+  .choice {
+    @apply relative cursor-pointer border-2 border-ink/20 px-3.5 py-2 transition-colors hover:border-ink;
+    &:has(:checked) { @apply border-ink bg-ink font-bold text-white; }
+    &:has(:focus-visible) { @apply outline-3 outline-offset-3 outline-mail-red; }
+  }
+  .slider {
+    @apply h-9 w-full cursor-pointer appearance-none bg-transparent;
+    --track: linear-gradient(to right, var(--slider) var(--fill), var(--color-paper) var(--fill));
+    &::-webkit-slider-runnable-track { height: 10px; background: var(--track); }
+    &::-moz-range-track { height: 10px; background: var(--track); }
+    &::-webkit-slider-thumb {
+      appearance: none; width: 18px; height: 34px; margin-top: -12px;
+      background: var(--slider); border: 3px solid white; outline: 2px solid var(--color-ink); transition: transform 120ms;
+    }
+    &::-moz-range-thumb {
+      width: 12px; height: 28px; border-radius: 0;
+      background: var(--slider); border: 3px solid white; outline: 2px solid var(--color-ink); transition: transform 120ms;
+    }
+    &:hover::-webkit-slider-thumb, &:active::-webkit-slider-thumb { transform: scaleY(1.1); }
+  }
+  .link { @apply font-bold text-mail-blue underline decoration-2 underline-offset-4 hover:text-mail-red; }
+  .station { @apply absolute top-0 px-3 py-1 font-mono font-bold text-white; }
+  .postmark { transform: rotate(-9deg); animation: stamp 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .grow-bar { transform-origin: left; animation: grow 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+
+@keyframes stamp { from { opacity: 0; transform: rotate(-16deg) scale(1.7); } }
+@keyframes grow { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .postmark, .grow-bar { animation: none; }
+}
