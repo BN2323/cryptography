@@ -1,3 +1,5 @@
+// STUDY COPY for Try Bunheng. Read it, do not commit it. The real file is cryptography/web/src/lib/cascade.ts
+
 export type Bit = 0 | 1;
 
 /** Four normal passes, then extra passes that split all the bits into two random halves. */

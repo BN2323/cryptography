@@ -1,3 +1,5 @@
+# STUDY COPY for Try Bunheng. Read it, do not commit it. The real file is cryptography/quantum/export_keys.py
+
 """Run BB84 in Qiskit and save the sifted bits for web/scripts/key-experiment.ts."""
 
 import json
