@@ -26,6 +26,21 @@ The order follows one qubit from Alice to the encrypted message.
 | 6 | Ki Arifin | Live demo and the encrypted message | 3 min |
 | 7 | Tha Bunnaroth | Conclusion and limits | 1 min |
 
+## What each person built
+
+Each person shows this on their slide, as the answer to "what did you do?". Full steps are in each person's study pack.
+
+| Who | Feature (on the website) | Test |
+|---|---|---|
+| Tha Bunnaroth | Backend checks, `ALLOWED_ORIGINS`, end-to-end test of the whole demo | Impossible qubits are refused |
+| Sout Panhavon | The selected circuit explained in words: which state Alice sent, and whether Bob's result was certain or random | A circuit measures twice when Eve is there |
+| Sorn Leang | Sifting summary above the qubit table: how many kept, and the errors among them | Sifting keeps exactly the rows with matching bases |
+| Son Nevaly | Expected error rate from the settings, next to the measured one | Eve intercepts about the share that was set |
+| Try Bunheng | Errors fixed in each Cascade pass | Cascade fixes nothing when there are no errors |
+| Ki Arifin | "Eve tries a guessed key" on the message page | A changed encrypted message cannot be decrypted |
+
+Commit order, one person at a time: Leang, Nevaly, Bunheng, Arifin, Panhavon. Each person runs `git pull` on `main` before starting.
+
 ---
 
 ## 1. Tha Bunnaroth, team leader: the whole system
@@ -117,7 +132,6 @@ The hardest part to explain: you need to know how every other part connects, and
 - Why did one dot in graph 1 sit above the line? How did we check it was luck?
 - Why do we compare 300 runs, not 1?
 
-**Your commit:** A test in `quantum/test_bb84.py`: Eve intercepts about the share that was set. Explain graphs 1 and 2 out loud in the presentation and in the report.
 
 ---
 
@@ -141,7 +155,6 @@ The hardest part to explain: you need to know how every other part connects, and
 - Why is the Toeplitz grid allowed to be public?
 - What happened before we added the extra passes?
 
-**Your commit:** A test in `web/src/lib/safe-key.test.ts`: Cascade changes nothing when there are no errors. Explain graph 3 out loud in the presentation and in the report.
 
 ---
 
