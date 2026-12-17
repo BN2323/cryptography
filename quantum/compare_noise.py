@@ -1,3 +1,5 @@
+# STUDY COPY for Son Nevaly. Read it, do not commit it. The real file is cryptography/quantum/compare_noise.py
+
 """Print the error rate for every mix of noise and Eve, next to the expected value."""
 
 from bb84 import qber, run_bb84, sift
