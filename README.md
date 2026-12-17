@@ -2,8 +2,6 @@
 
 Alice and Bob use BB84 to create a secret key. This project tests whether Eve can hide inside normal channel noise, and measures how much safe key is left to encrypt a message.
 
-![Architecture](docs/diagrams/architecture.png)
-
 ## Set up
 
 You need Python 3.13 and Node.js 24. In PowerShell, from this folder:
@@ -72,4 +70,4 @@ node ..\web\scripts\key-experiment.ts
 - The safe key formula is for very long keys. A real system removes more bits when the key is short.
 - Alice and Bob run on one computer, and their public messages are not authenticated.
 
-Who explains which part: [docs/TEAM.md](docs/TEAM.md). AI assistance is recorded in [AI_USAGE.md](AI_USAGE.md).
+AI assistance is recorded in [AI_USAGE.md](AI_USAGE.md).
