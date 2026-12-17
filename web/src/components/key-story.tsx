@@ -1,5 +1,3 @@
-// STUDY COPY for Try Bunheng. Read it, do not commit it. The real file is cryptography/web/src/components/key-story.tsx
-
 import type { Run } from "@/components/session";
 import type { CascadeExample } from "@/lib/cascade";
 

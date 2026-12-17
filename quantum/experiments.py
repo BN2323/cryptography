@@ -1,5 +1,3 @@
-# STUDY COPY for Son Nevaly. Read it, do not commit it. The real file is cryptography/quantum/experiments.py
-
 """Run the experiments and save the numbers to ../results/experiments.json."""
 
 import json

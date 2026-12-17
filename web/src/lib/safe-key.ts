@@ -1,5 +1,3 @@
-// STUDY COPY for Try Bunheng. Read it, do not commit it. The real file is cryptography/web/src/lib/safe-key.ts
-
 import { cascade, shuffle, type Bit } from "./cascade.ts";
 
 export const KEY_LENGTH = 256;

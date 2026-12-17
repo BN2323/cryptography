@@ -1,5 +1,3 @@
-// STUDY COPY for Try Bunheng. Read it, do not commit it. The real file is cryptography/web/src/lib/safe-key.test.ts
-
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { cascade, type Bit } from "./cascade.ts";
