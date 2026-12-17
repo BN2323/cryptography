@@ -117,7 +117,7 @@ The hardest part to explain: you need to know how every other part connects, and
 - Why did one dot in graph 1 sit above the line? How did we check it was luck?
 - Why do we compare 300 runs, not 1?
 
-**Your commit:** Write the "What it means" text for graphs 1 and 2 in `web/src/app/results/page.tsx`.
+**Your commit:** A test in `quantum/test_bb84.py`: Eve intercepts about the share that was set. Explain graphs 1 and 2 out loud in the presentation and in the report.
 
 ---
 
@@ -141,7 +141,7 @@ The hardest part to explain: you need to know how every other part connects, and
 - Why is the Toeplitz grid allowed to be public?
 - What happened before we added the extra passes?
 
-**Your commit:** Write the "What it means" text for graph 3 in `web/src/app/results/page.tsx`.
+**Your commit:** A test in `web/src/lib/safe-key.test.ts`: Cascade changes nothing when there are no errors. Explain graph 3 out loud in the presentation and in the report.
 
 ---
 
