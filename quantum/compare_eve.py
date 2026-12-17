@@ -1,3 +1,5 @@
+# STUDY COPY for Son Nevaly. Read it, do not commit it. The real file is cryptography/quantum/compare_eve.py
+
 """Compare our error rates with the table on slide 25 of Chapter 8."""
 
 from bb84 import qber, run_bb84, sift

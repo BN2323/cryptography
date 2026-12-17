@@ -1,3 +1,5 @@
+# STUDY COPY for Son Nevaly. Read it, do not commit it. The real file is cryptography/quantum/plots.py
+
 """Draw the report graphs from the JSON files in ../results."""
 
 import json
